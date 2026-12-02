@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>행맨 게임으로 배우는 파이썬 자료구조</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#ffffff; --ink:#1f2328; --muted:#5e6670; --line:#e2ddd3;
+    --accent:#2f6f4f; --accent-soft:#e3efe8; --warn:#b4472b; --warn-soft:#f8e6e0;
+    --str:#a0522d; --list:#2b6cb0; --set:#7b4fb3; --dict:#b7791f; --tuple:#2c7a7b;
+    --code-bg:#1e2228; --code-ink:#e6e6e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.7;font-size:16px}
+  header{background:var(--ink);color:#fff;padding:44px 24px 36px}
+  header .wrap{max-width:1180px;margin:0 auto}
+  header small{letter-spacing:.12em;color:#9fc5b0;font-weight:700}
+  header h1{margin:6px 0 8px;font-size:clamp(26px,4vw,40px);line-height:1.25}
+  header p{margin:0;color:#c9ced4;max-width:760px}
+  .layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:210px 1fr;gap:32px;padding:28px 24px 80px}
+  nav{position:sticky;top:18px;align-self:start;font-size:14.5px}
+  nav a{display:block;padding:7px 12px;border-left:3px solid transparent;color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--ink);border-left-color:var(--line)}
+  nav a.on{color:var(--accent);border-left-color:var(--accent);font-weight:700;background:var(--accent-soft)}
+  main{min-width:0}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin-bottom:26px}
+  h2{margin:0 0 6px;font-size:24px}
+  h2 .num{display:inline-block;min-width:34px;color:var(--accent)}
+  h3{font-size:18px;margin:26px 0 8px}
+  .lead{color:var(--muted);margin:0 0 18px}
+  code.i{font-family:Consolas,"D2Coding",monospace;background:#f0ede6;padding:1px 6px;border-radius:5px;font-size:.92em}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:#faf8f3;font-weight:700}
+  td code{font-family:Consolas,"D2Coding",monospace;font-size:.93em}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff;margin-right:6px}
+  .t-str{background:var(--str)} .t-list{background:var(--list)} .t-set{background:var(--set)} .t-dict{background:var(--dict)} .t-tuple{background:var(--tuple)}
+  /* code */
+  .code{position:relative;background:var(--code-bg);color:var(--code-ink);border-radius:10px;margin:12px 0;overflow:hidden}
+  .code .bar{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;background:#15181c;color:#8b949e;font-size:12.5px}
+  .code button{background:#2d333b;color:#cdd5df;border:0;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer}
+  .code button:hover{background:#3b434d}
+  .code pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:Consolas,"D2Coding",monospace;font-size:14px;line-height:1.6}
+  .out{background:#f3f7f4;border:1px dashed #a9c7b5;border-radius:8px;padding:10px 14px;margin:-4px 0 12px;
+    font-family:Consolas,"D2Coding",monospace;font-size:13.5px;white-space:pre-wrap;color:#244a36}
+  .out::before{content:"▶ 실행 결과";display:block;font-family:inherit;font-weight:700;font-size:12px;color:var(--accent);margin-bottom:2px}
+  .k{color:#ff7b72}.s{color:#a5d6ff}.c{color:#8b949e;font-style:italic}.n{color:#79c0ff}.b{color:#d2a8ff}.f{color:#ffa657}
+  /* misc */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fcfbf8}
+  .box h4{margin:0 0 6px;font-size:15.5px}
+  .tip{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .warn{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .tip b,.warn b{display:block;margin-bottom:2px}
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+  .flow .st{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;text-align:center}
+  .flow .st small{display:block;color:var(--muted);font-family:Consolas,monospace;font-size:12px}
+  .flow .st.loop{border-color:var(--accent);background:var(--accent-soft)}
+  .flow .ar{color:var(--muted);font-weight:700}
+  /* demo */
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .gallows{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-family:Consolas,monospace;font-size:15px;line-height:1.25;white-space:pre;margin:0}
+  .word{font-family:Consolas,monospace;font-size:28px;letter-spacing:.18em;margin:10px 0 4px;font-weight:700}
+  .keys{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+  .keys button{width:34px;height:36px;border-radius:7px;border:1px solid #c9c2b4;background:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:Consolas,monospace}
+  .keys button:hover:not(:disabled){background:var(--accent-soft)}
+  .keys button.hit{background:#cfe8d9;border-color:var(--accent);color:var(--accent)}
+  .keys button.miss{background:#f3d6cc;border-color:var(--warn);color:var(--warn)}
+  .keys button:disabled{cursor:default}
+  .state{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 16px;font-family:Consolas,monospace;font-size:13.5px;line-height:1.75;white-space:pre-wrap}
+  .state .lbl{color:#8b949e}
+  .msg{font-weight:700;min-height:1.6em}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:14.5px}
+  /* quiz */
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0;background:#fcfbf8}
+  summary{cursor:pointer;font-weight:700}
+  details[open] summary{margin-bottom:6px}
+  .ans{color:var(--accent);font-weight:700}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}nav{display:none}.grid2,.demo{grid-template-columns:1fr}section{padding:22px 18px}}
+  @media print{nav,header{display:none}.layout{display:block}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <small>파이썬 텍스트 게임 코딩 실습 · 4부</small>
+  <h1>행맨 게임으로 배우는<br>파이썬 자료구조</h1>
+  <p>단어 맞히기 게임 하나에 문자열·리스트·집합·딕셔너리·튜플이 모두 들어 있습니다. 게임 코드의 각 줄이 어떤 자료구조를 왜 쓰는지 살펴보고, 같은 문법을 다른 상황에 응용해 봅니다.</p>
+</div></header>
+
+<div class="layout">
+<nav id="toc">
+  <a href="#s0">0. 게임 해보기</a>
+  <a href="#s1">1. 전체 구조</a>
+  <a href="#s2">2. 문자열 str</a>
+  <a href="#s3">3. 리스트 list</a>
+  <a href="#s4">4. 집합 set</a>
+  <a href="#s5">5. 딕셔너리 dict</a>
+  <a href="#s6">6. 튜플 tuple</a>
+  <a href="#s7">7. 자료구조 비교</a>
+  <a href="#s8">8. 전체 코드</a>
+  <a href="#s9">9. 확인 문제</a>
+</nav>
+
+<main>
+
+<!-- 0 -->
+<section id="s0">
+  <h2><span class="num">0</span>게임 해보기</h2>
+  <p class="lead">숨겨진 영어 단어를 한 글자씩 추측합니다. 6번 틀리기 전에 모든 글자를 맞히면 승리! 오른쪽 검은 상자는 <b>지금 파이썬 변수에 들어 있는 값</b>입니다. 글자를 누를 때마다 어떻게 변하는지 지켜보세요.</p>
+  <div class="demo">
+    <div>
+      <div id="hint" style="color:var(--muted);font-size:14.5px"></div>
+      <pre class="gallows" id="pic"></pre>
+      <div class="word" id="word"></div>
+      <div class="msg" id="msg"></div>
+      <div class="keys" id="keys"></div>
+      <button class="btn" id="newGame">새 게임</button>
+    </div>
+    <div>
+      <div class="state" id="state"></div>
+      <div class="tip"><b>관찰 포인트</b>
+        같은 글자를 두 번 누를 수 없는 건 <code class="i">guess in already_guessed</code> 검사 덕분이고,
+        <code class="i">correct_letters</code>가 <code class="i">set(word)</code>를 모두 포함하는 순간 승리합니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1</span>전체 구조와 흐름</h2>
+  <p class="lead">프로그램은 6개의 함수로 나뉩니다. 큰 문제를 작은 함수로 쪼개는 것이 <b>분해(decomposition)</b>입니다.</p>
+  <div class="flow">
+    <div class="st">시작<small>main()</small></div><span class="ar">→</span>
+    <div class="st">단어 고르기<small>choose_word()</small></div><span class="ar">→</span>
+    <div class="st loop">상태 출력<small>show_status()</small></div><span class="ar">→</span>
+    <div class="st loop">글자 입력<small>get_guess()</small></div><span class="ar">→</span>
+    <div class="st loop">맞음/틀림 판정<small>in / add()</small></div><span class="ar">→</span>
+    <div class="st loop">승패 검사<small>issubset / len</small></div><span class="ar">↺</span>
+    <div class="st">전적·재시작<small>record dict</small></div>
+  </div>
+  <table>
+    <tr><th>함수</th><th>하는 일</th><th>핵심 자료구조</th></tr>
+    <tr><td><code>choose_word()</code></td><td>카테고리와 단어를 무작위로 골라 반환</td><td><span class="tag t-dict">dict</span><span class="tag t-list">list</span><span class="tag t-tuple">tuple</span></td></tr>
+    <tr><td><code>make_display(word, correct)</code></td><td><code>a p p _ _</code> 처럼 가린 단어 만들기</td><td><span class="tag t-list">list</span><span class="tag t-str">str.join</span></td></tr>
+    <tr><td><code>get_guess(already)</code></td><td>올바른 알파벳 한 글자가 들어올 때까지 반복 입력</td><td><span class="tag t-str">strip·lower·isalpha</span><span class="tag t-set">in</span></td></tr>
+    <tr><td><code>show_status(...)</code></td><td>그림·단어·틀린 글자·남은 기회 출력</td><td><span class="tag t-list">인덱싱</span><span class="tag t-str">f-string</span></td></tr>
+    <tr><td><code>play_one_game()</code></td><td>한 판 진행, 승리 True / 패배 False 반환</td><td><span class="tag t-set">add·issubset·|</span></td></tr>
+    <tr><td><code>main()</code></td><td>반복 플레이와 전적 관리</td><td><span class="tag t-dict">record</span></td></tr>
+  </table>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2</span><span class="tag t-str">str</span>문자열</h2>
+  <p class="lead">글자들이 <b>순서대로</b> 늘어선 자료. 번호로 꺼낼 수 있지만 <b>수정은 불가능</b>(immutable)합니다.</p>
+
+  <h3>행맨 속 문자열</h3>
+  <div class="code"><div class="bar">hangman.py · get_guess()</div><pre class="py">guess = input("알파벳 한 글자를 입력하세요: ").strip().lower()
+
+if len(guess) != 1:
+    print("⚠ 한 글자만 입력하세요.")
+elif not guess.isalpha():
+    print("⚠ 알파벳만 입력할 수 있어요.")</pre></div>
+  <p>사용자가 <code class="i">"  A "</code>처럼 공백과 대문자를 섞어 입력해도 <code class="i">strip()</code>으로 공백을 지우고 <code class="i">lower()</code>로 소문자로 바꾸면 <code class="i">"a"</code>가 됩니다. 메서드는 <b>점(.)으로 이어서</b>(메서드 체이닝) 쓸 수 있습니다.</p>
+
+  <h3>자주 쓰는 문자열 메서드</h3>
+  <table>
+    <tr><th>메서드</th><th>예시</th><th>결과</th><th>행맨에서</th></tr>
+    <tr><td><code>len(s)</code></td><td><code>len("tiger")</code></td><td><code>5</code></td><td>힌트 "5글자 단어"</td></tr>
+    <tr><td><code>s[i]</code>, <code>s[a:b]</code></td><td><code>"tiger"[0]</code>, <code>"tiger"[1:3]</code></td><td><code>'t'</code>, <code>'ig'</code></td><td>—</td></tr>
+    <tr><td><code>x in s</code></td><td><code>"g" in "tiger"</code></td><td><code>True</code></td><td>맞음/틀림 판정</td></tr>
+    <tr><td><code>s.count(x)</code></td><td><code>"banana".count("a")</code></td><td><code>3</code></td><td>"a가 3개 있어요"</td></tr>
+    <tr><td><code>s.lower()</code> / <code>upper()</code></td><td><code>"Apple".upper()</code></td><td><code>'APPLE'</code></td><td>입력 정리 / 정답 공개</td></tr>
+    <tr><td><code>s.strip()</code></td><td><code>"  a \n".strip()</code></td><td><code>'a'</code></td><td>입력 정리</td></tr>
+    <tr><td><code>s.isalpha()</code></td><td><code>"7".isalpha()</code></td><td><code>False</code></td><td>입력 검사</td></tr>
+    <tr><td><code>sep.join(list)</code></td><td><code>" ".join(['a','_'])</code></td><td><code>'a _'</code></td><td>가린 단어 출력</td></tr>
+    <tr><td><code>s.split(sep)</code></td><td><code>"a,b".split(",")</code></td><td><code>['a','b']</code></td><td>확장: 파일에서 단어 읽기</td></tr>
+    <tr><td><code>s.find(x)</code></td><td><code>"tiger".find("z")</code></td><td><code>-1</code></td><td>—</td></tr>
+    <tr><td><code>s.replace(a,b)</code></td><td><code>"banana".replace("a","_")</code></td><td><code>'b_n_n_'</code></td><td>—</td></tr>
+    <tr><td><code>s.startswith(x)</code></td><td><code>"yes".startswith("y")</code></td><td><code>True</code></td><td>"다시 할까요?" 응답</td></tr>
+    <tr><td><code>s.center(n, ch)</code></td><td><code>"HI".center(8,"*")</code></td><td><code>'***HI***'</code></td><td>타이틀 장식</td></tr>
+  </table>
+
+  <h3>응용 예제</h3>
+  <div class="code"><div class="bar">hangman_concepts.py · STEP 1</div><pre class="py">word = "banana"
+print(word[0], word[-1])        # 첫 글자, 마지막 글자
+print(word[::-1])               # 거꾸로 뒤집기
+print(word.find("n"), word.find("z"))
+print(word.replace("a", "_"))
+print("-".join(["2026", "11", "30"]))
+print(f"남은 기회: {4}번")</pre></div>
+  <div class="out">b a
+ananab
+2 -1
+b_n_n_
+2026-11-30
+남은 기회: 4번</div>
+
+  <div class="warn"><b>자주 하는 실수</b>
+    <code class="i">word[0] = "B"</code> → <code class="i">TypeError</code>. 문자열은 수정할 수 없으므로 <code class="i">"B" + word[1:]</code>처럼 새 문자열을 만들어야 합니다. 또 <code class="i">guess.lower</code>처럼 괄호를 빠뜨리면 메서드가 실행되지 않습니다.</div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3</span><span class="tag t-list">list</span>리스트</h2>
+  <p class="lead">여러 값을 <b>순서대로</b> 담는 상자. 문자열과 달리 <b>추가·삭제·수정이 가능</b>합니다.</p>
+
+  <h3>① 그림 목록 — 오답 수가 곧 인덱스</h3>
+  <div class="code"><div class="bar">hangman.py</div><pre class="py">HANGMAN_PICS = [ "빈 교수대", "머리", "몸통", ... , "두 다리" ]   # 7개
+MAX_WRONG = len(HANGMAN_PICS) - 1     # 6
+
+print(HANGMAN_PICS[len(wrong_letters)])   # 2번 틀렸으면 [2]번 그림</pre></div>
+  <div class="tip"><b>설계 포인트</b>그림을 리스트에 순서대로 넣어 두면 <code class="i">if</code>문 7개 없이 <b>인덱스 하나로</b> 알맞은 그림을 고를 수 있습니다. 그림을 하나 더 넣으면 <code class="i">MAX_WRONG</code>도 자동으로 7이 됩니다.</div>
+
+  <h3>② 가린 단어 만들기 — for문 vs 리스트 컴프리헨션</h3>
+  <div class="grid2">
+    <div class="code"><div class="bar">기본형 (for + append)</div><pre class="py">shown = []
+for ch in word:
+    if ch in correct_letters:
+        shown.append(ch)
+    else:
+        shown.append("_")</pre></div>
+    <div class="code"><div class="bar">hangman.py에서 쓴 방식</div><pre class="py">shown = [ch if ch in correct_letters
+         else "_" for ch in word]</pre></div>
+  </div>
+  <p>두 코드는 결과가 같습니다. <code class="i">word="apple"</code>, <code class="i">correct_letters={"a","p"}</code>이면 <code class="i">['a','p','p','_','_']</code>가 되고, <code class="i">" ".join(shown)</code>으로 <code class="i">a p p _ _</code>를 출력합니다.</p>
+
+  <h3>응용 예제</h3>
+  <div class="code"><div class="bar">hangman_concepts.py · STEP 2</div><pre class="py">fruits = ["apple", "banana", "grape"]
+fruits.append("melon")          # 맨 뒤 추가
+fruits.insert(1, "kiwi")        # 1번 위치에 추가
+fruits.remove("banana")         # 값으로 삭제
+last = fruits.pop()             # 맨 뒤 꺼내기
+print(fruits, last)
+
+nums = [5, 2, 9, 1]
+print(sorted(nums), nums)       # sorted: 원본 유지
+nums.sort(reverse=True)         # sort: 원본 변경
+print(nums)</pre></div>
+  <div class="out">['apple', 'kiwi', 'grape'] melon
+[1, 2, 5, 9] [5, 2, 9, 1]
+[9, 5, 2, 1]</div>
+  <div class="warn"><b>자주 하는 실수</b><code class="i">nums = nums.sort()</code>라고 쓰면 <code class="i">nums</code>가 <code class="i">None</code>이 됩니다. <code class="i">sort()</code>는 원본을 바꾸고 아무것도 반환하지 않기 때문입니다.</div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4</span><span class="tag t-set">set</span>집합</h2>
+  <p class="lead"><b>중복이 없고 순서도 없는</b> 자료. "이미 있나?"를 확인하는 일에 가장 알맞습니다.</p>
+
+  <h3>왜 리스트가 아니라 집합일까?</h3>
+  <div class="grid2">
+    <div class="box"><h4>① 중복이 저절로 막힘</h4><code class="i">s.add("a")</code>를 두 번 해도 <code class="i">{"a"}</code> 하나만 남습니다.</div>
+    <div class="box"><h4>② 승리 판정이 한 줄</h4><code class="i">set(word).issubset(correct_letters)</code> — 단어에 들어 있는 모든 글자를 맞혔는가?</div>
+  </div>
+
+  <div class="code"><div class="bar">hangman.py · play_one_game()</div><pre class="py">correct_letters = set()          # 빈 집합은 {} 가 아니라 set()
+wrong_letters = set()
+
+guess = get_guess(correct_letters | wrong_letters)   # 합집합 = 입력했던 모든 글자
+
+if guess in word:
+    correct_letters.add(guess)
+else:
+    wrong_letters.add(guess)
+
+if set(word).issubset(correct_letters):   # 승리
+    ...
+if len(wrong_letters) == MAX_WRONG:       # 패배
+    ...</pre></div>
+
+  <h3>집합 연산 한눈에 보기</h3>
+  <table>
+    <tr><th>연산</th><th>기호 / 메서드</th><th><code>A={'a','p','l'}</code>, <code>B={'p','x'}</code></th></tr>
+    <tr><td>합집합</td><td><code>A | B</code></td><td><code>{'a','p','l','x'}</code></td></tr>
+    <tr><td>교집합</td><td><code>A &amp; B</code></td><td><code>{'p'}</code></td></tr>
+    <tr><td>차집합</td><td><code>A - B</code></td><td><code>{'a','l'}</code></td></tr>
+    <tr><td>부분집합</td><td><code>A.issubset(B)</code></td><td><code>False</code></td></tr>
+  </table>
+
+  <h3>응용 예제</h3>
+  <div class="code"><div class="bar">hangman_concepts.py · STEP 3</div><pre class="py">print(set("banana"))             # 중복 제거
+print(len(set("banana")))        # 맞혀야 하는 글자 수
+
+need = set("apple")
+print("아직 못 맞힌 글자:", need - {"a", "p"})</pre></div>
+  <div class="out">{'b', 'a', 'n'}
+3
+아직 못 맞힌 글자: {'l', 'e'}</div>
+  <div class="warn"><b>자주 하는 실수</b><code class="i">s = {}</code>는 빈 <b>딕셔너리</b>입니다. 빈 집합은 반드시 <code class="i">set()</code>. 또 집합은 순서가 없어서 <code class="i">s[0]</code>처럼 인덱스로 꺼낼 수 없습니다(출력 순서도 실행마다 다를 수 있음). 그래서 틀린 글자를 보여줄 때 <code class="i">sorted()</code>로 정렬합니다.</div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="num">5</span><span class="tag t-dict">dict</span>딕셔너리</h2>
+  <p class="lead"><b>키(key) → 값(value)</b> 쌍을 저장합니다. 사전에서 단어로 뜻을 찾듯 키로 값을 찾습니다.</p>
+
+  <div class="code"><div class="bar">hangman.py</div><pre class="py">WORD_BANK = {
+    "동물": ["tiger", "rabbit", "penguin", "giraffe", "elephant"],
+    "과일": ["apple", "banana", "orange", "grape", "watermelon"],
+    "컴퓨터": ["python", "variable", "function", "computer", "algorithm"],
+}
+
+category = random.choice(list(WORD_BANK.keys()))   # "과일"
+word = random.choice(WORD_BANK[category])          # "grape"
+
+record = {"승": 0, "패": 0}
+record["승"] += 1</pre></div>
+  <div class="tip"><b>값으로 리스트를 넣을 수 있다</b><code class="i">WORD_BANK["과일"]</code>의 결과는 리스트이므로 거기에 다시 <code class="i">random.choice()</code>나 <code class="i">.append()</code>를 쓸 수 있습니다. 자료구조 안에 자료구조를 넣는 <b>중첩 구조</b>입니다.</div>
+
+  <table>
+    <tr><th>문법</th><th>의미</th><th>예시 결과</th></tr>
+    <tr><td><code>d[k]</code></td><td>키로 값 꺼내기 (없으면 KeyError)</td><td><code>WORD_BANK["동물"]</code> → 리스트</td></tr>
+    <tr><td><code>d.get(k, 기본)</code></td><td>없으면 기본값 반환</td><td><code>d.get("채소", [])</code> → <code>[]</code></td></tr>
+    <tr><td><code>d[k] = v</code></td><td>추가 또는 수정</td><td><code>record["승"] += 1</code></td></tr>
+    <tr><td><code>d.keys()</code> / <code>values()</code> / <code>items()</code></td><td>키들 / 값들 / (키, 값) 쌍들</td><td><code>for k, v in d.items():</code></td></tr>
+  </table>
+
+  <h3>응용 예제 — 글자 빈도 세기</h3>
+  <div class="code"><div class="bar">hangman_concepts.py · STEP 4</div><pre class="py">freq = {}
+for ch in "banana":
+    freq[ch] = freq.get(ch, 0) + 1
+print(freq)
+
+record = {"승": 3, "패": 1}
+print(" / ".join(f"{k} {v}" for k, v in record.items()))</pre></div>
+  <div class="out">{'b': 1, 'a': 3, 'n': 2}
+승 3 / 패 1</div>
+  <div class="warn"><b>자주 하는 실수</b><code class="i">random.choice(WORD_BANK)</code>는 오류가 납니다. 딕셔너리는 인덱스로 꺼낼 수 없으므로 <code class="i">list(WORD_BANK.keys())</code>로 바꾼 뒤 골라야 합니다.</div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="num">6</span><span class="tag t-tuple">tuple</span>튜플</h2>
+  <p class="lead"><b>수정할 수 없는 리스트</b>. 함수가 값을 여러 개 돌려줄 때 자동으로 만들어집니다.</p>
+  <div class="code"><div class="bar">hangman.py</div><pre class="py">def choose_word():
+    ...
+    return category, word            # ("과일", "grape") 튜플
+
+category, word = choose_word()       # 언패킹: 두 변수에 나눠 담기</pre></div>
+  <div class="code"><div class="bar">hangman_concepts.py · STEP 5</div><pre class="py">def min_max(numbers):
+    return min(numbers), max(numbers)
+
+result = min_max([4, 8, 1, 9])
+print(result, type(result))
+low, high = result
+a, b = 1, 2
+a, b = b, a                          # 값 교환
+print(low, high, a, b)</pre></div>
+  <div class="out">(1, 9) &lt;class 'tuple'&gt;
+1 9 2 1</div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="num">7</span>자료구조 한눈에 비교</h2>
+  <table>
+    <tr><th></th><th><span class="tag t-str">str</span></th><th><span class="tag t-list">list</span></th><th><span class="tag t-tuple">tuple</span></th><th><span class="tag t-set">set</span></th><th><span class="tag t-dict">dict</span></th></tr>
+    <tr><td><b>모양</b></td><td><code>"abc"</code></td><td><code>[1, 2]</code></td><td><code>(1, 2)</code></td><td><code>{1, 2}</code></td><td><code>{"k": 1}</code></td></tr>
+    <tr><td><b>순서</b></td><td>있음</td><td>있음</td><td>있음</td><td>없음</td><td>입력 순 유지</td></tr>
+    <tr><td><b>수정</b></td><td>✕</td><td>○</td><td>✕</td><td>○</td><td>○</td></tr>
+    <tr><td><b>중복</b></td><td>○</td><td>○</td><td>○</td><td>✕</td><td>키 ✕</td></tr>
+    <tr><td><b>꺼내기</b></td><td><code>s[0]</code></td><td><code>a[0]</code></td><td><code>t[0]</code></td><td>불가 (in 검사만)</td><td><code>d["k"]</code></td></tr>
+    <tr><td><b>행맨 역할</b></td><td>단어, 입력, 출력</td><td>그림, 단어 목록</td><td>(카테고리, 단어)</td><td>맞힌/틀린 글자</td><td>단어장, 전적</td></tr>
+  </table>
+  <div class="tip"><b>선택 기준</b>순서대로 번호가 필요하면 리스트, 바뀌면 안 되는 묶음은 튜플, 중복 없이 "있나?"만 중요하면 집합, 이름표로 찾아야 하면 딕셔너리.</div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2><span class="num">8</span>전체 코드 <code class="i">hangman.py</code></h2>
+  <p class="lead">IDLE이나 VS Code에 붙여 넣고 실행하세요. 표준 라이브러리만 사용합니다.</p>
+  <div class="code"><div class="bar">hangman.py <button data-copy="full">복사</button></div><pre class="py" id="full">&quot;&quot;&quot;
+=====================================================
+  행맨(Hangman) 게임 - 완성 코드
+  파이썬 텍스트 게임 코딩 실습 · 4부 클래식 행맨으로 자료구조 깊이 보기
+-----------------------------------------------------
+  사용 개념
+  ① 문자열(str)   : lower, strip, isalpha, join, count, upper, center, f-string
+  ② 리스트(list)  : 인덱싱, append, 리스트 컴프리헨션, sorted
+  ③ 집합(set)     : add, in, 중복 제거, issubset
+  ④ 딕셔너리(dict): keys, 값 꺼내기, items
+  ⑤ 튜플(tuple)   : 함수에서 여러 값 반환
+  ⑥ random 모듈, 함수, 반복문(while/for), 조건문
+-----------------------------------------------------
+  실행 방법 : python hangman.py   (Python 3.8 이상, 표준 라이브러리만 사용)
+  수업·연수 목적으로 자유롭게 사용하시면 됩니다.
+  김동균(nabilera1@naver.com)
+  블로그 : https://blog.naver.com/nabilera1/100020953719
+=====================================================
+&quot;&quot;&quot;
+
+import random
+
+# ---------------------------------------------------
+# ④ 딕셔너리 : 카테고리(키) → 단어 리스트(값)
+# ---------------------------------------------------
+WORD_BANK = {
+    &quot;동물&quot;: [&quot;tiger&quot;, &quot;rabbit&quot;, &quot;penguin&quot;, &quot;giraffe&quot;, &quot;elephant&quot;],
+    &quot;과일&quot;: [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;grape&quot;, &quot;watermelon&quot;],
+    &quot;컴퓨터&quot;: [&quot;python&quot;, &quot;variable&quot;, &quot;function&quot;, &quot;computer&quot;, &quot;algorithm&quot;],
+}
+
+# ---------------------------------------------------
+# ② 리스트 + ① 여러 줄 문자열 : 틀린 횟수에 따른 그림
+#    HANGMAN_PICS[0] = 틀린 횟수 0번, HANGMAN_PICS[6] = 게임 오버
+# ---------------------------------------------------
+HANGMAN_PICS = [
+    &quot;&quot;&quot;
+     +---+
+     |   |
+         |
+         |
+         |
+         |
+    =========&quot;&quot;&quot;,
+    &quot;&quot;&quot;
+     +---+
+     |   |
+     O   |
+         |
+         |
+         |
+    =========&quot;&quot;&quot;,
+    &quot;&quot;&quot;
+     +---+
+     |   |
+     O   |
+     |   |
+         |
+         |
+    =========&quot;&quot;&quot;,
+    &quot;&quot;&quot;
+     +---+
+     |   |
+     O   |
+    /|   |
+         |
+         |
+    =========&quot;&quot;&quot;,
+    &quot;&quot;&quot;
+     +---+
+     |   |
+     O   |
+    /|\\  |
+         |
+         |
+    =========&quot;&quot;&quot;,
+    &quot;&quot;&quot;
+     +---+
+     |   |
+     O   |
+    /|\\  |
+    /    |
+         |
+    =========&quot;&quot;&quot;,
+    &quot;&quot;&quot;
+     +---+
+     |   |
+     O   |
+    /|\\  |
+    / \\  |
+         |
+    =========&quot;&quot;&quot;,
+]
+
+MAX_WRONG = len(HANGMAN_PICS) - 1   # 최대 오답 횟수 = 6
+
+
+def choose_word():
+    &quot;&quot;&quot;카테고리와 단어를 무작위로 골라 튜플로 반환한다. (⑤ 튜플)&quot;&quot;&quot;
+    category = random.choice(list(WORD_BANK.keys()))   # 딕셔너리 키 → 리스트
+    word = random.choice(WORD_BANK[category])          # 키로 값(리스트) 꺼내기
+    return category, word                              # (category, word) 튜플
+
+
+def make_display(word, correct_letters):
+    &quot;&quot;&quot;맞힌 글자는 보여주고 나머지는 &#x27;_&#x27;로 가린 문자열을 만든다.
+    예) word=&#x27;apple&#x27;, correct={&#x27;a&#x27;,&#x27;p&#x27;} → &#x27;a p p _ _&#x27;
+    &quot;&quot;&quot;
+    shown = [ch if ch in correct_letters else &quot;_&quot; for ch in word]  # 리스트 컴프리헨션
+    return &quot; &quot;.join(shown)                                          # 문자열 join
+
+
+def get_guess(already_guessed):
+    &quot;&quot;&quot;올바른 알파벳 한 글자를 입력받을 때까지 반복한다.&quot;&quot;&quot;
+    while True:
+        guess = input(&quot;알파벳 한 글자를 입력하세요: &quot;).strip().lower()  # 공백 제거 + 소문자
+
+        if len(guess) != 1:
+            print(&quot;⚠ 한 글자만 입력하세요.&quot;)
+        elif not guess.isalpha():              # 생각해 보기: &quot;가&quot;를 입력하면? (04-2 참고)
+            print(&quot;⚠ 알파벳만 입력할 수 있어요.&quot;)
+        elif guess in already_guessed:              # 집합에서 in 검사 (빠름)
+            print(f&quot;⚠ &#x27;{guess}&#x27;는 이미 입력한 글자예요.&quot;)
+        else:
+            return guess
+
+
+def show_status(word, correct_letters, wrong_letters):
+    &quot;&quot;&quot;현재 그림, 단어 상태, 틀린 글자를 출력한다.&quot;&quot;&quot;
+    print(HANGMAN_PICS[len(wrong_letters)])          # 틀린 개수 = 리스트 인덱스
+    print(&quot;\n단어 :&quot;, make_display(word, correct_letters))
+    print(&quot;틀린 글자 :&quot;, &quot;, &quot;.join(sorted(wrong_letters)) or &quot;없음&quot;)
+    print(f&quot;남은 기회 : {MAX_WRONG - len(wrong_letters)}번&quot;)
+
+
+def play_one_game():
+    &quot;&quot;&quot;게임 한 판을 진행하고, 이기면 True / 지면 False를 반환한다.&quot;&quot;&quot;
+    category, word = choose_word()                   # 튜플 언패킹
+    correct_letters = set()                          # ③ 맞힌 글자 집합
+    wrong_letters = set()                            # ③ 틀린 글자 집합
+
+    print(&quot;\n&quot; + &quot; 행맨 게임 &quot;.center(30, &quot;=&quot;))
+    print(f&quot;힌트 : [{category}] {len(word)}글자 단어&quot;)
+
+    while True:
+        show_status(word, correct_letters, wrong_letters)
+
+        guess = get_guess(correct_letters | wrong_letters)   # 합집합
+
+        if guess in word:
+            correct_letters.add(guess)
+            print(f&quot;⭕ 정답! &#x27;{guess}&#x27;가 {word.count(guess)}개 있어요.&quot;)
+        else:
+            wrong_letters.add(guess)
+            print(f&quot;❌ &#x27;{guess}&#x27;는 없어요.&quot;)
+
+        # 승리 조건: 단어의 모든 글자가 맞힌 글자 집합에 포함됨
+        if set(word).issubset(correct_letters):
+            show_status(word, correct_letters, wrong_letters)
+            print(f&quot;\n🎉 승리! 정답은 &#x27;{word.upper()}&#x27; 입니다.&quot;)
+            return True
+
+        # 패배 조건: 오답 횟수가 최대에 도달
+        if len(wrong_letters) == MAX_WRONG:
+            show_status(word, correct_letters, wrong_letters)
+            print(f&quot;\n💀 패배... 정답은 &#x27;{word.upper()}&#x27; 였습니다.&quot;)
+            return False
+
+
+def main():
+    record = {&quot;승&quot;: 0, &quot;패&quot;: 0}                       # ④ 전적 기록 딕셔너리
+
+    while True:
+        if play_one_game():
+            record[&quot;승&quot;] += 1
+        else:
+            record[&quot;패&quot;] += 1
+
+        print(&quot;\n[전적] &quot; + &quot; / &quot;.join(f&quot;{k} {v}&quot; for k, v in record.items()))
+
+        again = input(&quot;다시 할까요? (y/n): &quot;).strip().lower()
+        if not again.startswith(&quot;y&quot;):
+            print(&quot;게임을 종료합니다. 고마워요! 👋&quot;)
+            break
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre></div>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2><span class="num">9</span>확인 문제</h2>
+  <p class="lead">생각해 본 뒤 눌러서 답을 확인하세요.</p>
+  <details><summary>Q1. <code>"  Q ".strip().lower()</code>의 결과는?</summary><span class="ans">'q'</span> — 앞뒤 공백 제거 후 소문자로 변환.</details>
+  <details><summary>Q2. 단어가 <code>"banana"</code>일 때 승리하려면 최소 몇 글자를 맞혀야 할까?</summary><span class="ans">3글자</span> — <code>set("banana")</code>는 <code>{'b','a','n'}</code>.</details>
+  <details><summary>Q3. 틀린 글자를 리스트가 아니라 집합에 저장한 이유 두 가지는?</summary><span class="ans">① 같은 글자가 중복 저장되지 않음 ② <code>in</code> 검사·집합 연산(합집합, 부분집합)을 바로 쓸 수 있음</span></details>
+  <details><summary>Q4. <code>wrong_letters</code>에 4개가 들어 있을 때 출력되는 그림의 인덱스는?</summary><span class="ans">HANGMAN_PICS[4]</span> — 오답 수가 곧 인덱스.</details>
+  <details><summary>Q5. <code>random.choice(WORD_BANK)</code>가 오류인 이유와 고치는 방법은?</summary><span class="ans">딕셔너리는 인덱스로 접근할 수 없음 → <code>random.choice(list(WORD_BANK.keys()))</code></span></details>
+  <details><summary>Q6. <code>category, word = choose_word()</code>에서 <code>choose_word()</code>가 반환하는 자료형은?</summary><span class="ans">튜플(tuple)</span> — <code>return a, b</code>는 <code>(a, b)</code>를 반환하고, 왼쪽에서 언패킹.</details>
+  <details><summary>Q7. (도전) "남은 글자 중 하나 공개" 힌트 기능을 만들려면 어떤 집합 연산을 쓰면 될까?</summary><span class="ans">차집합</span> — <code>remain = set(word) - correct_letters</code> 후 <code>random.choice(list(remain))</code>.</details>
+</section>
+
+  <footer style="text-align:center;color:var(--muted);font-size:14px;padding:8px 0 0">
+    수업·연수 목적으로 자유롭게 사용하시면 됩니다.<br>
+    김동균(nabilera1@naver.com)<br>
+    블로그 : <a href="https://blog.naver.com/nabilera1/100020953719" style="color:var(--accent)">https://blog.naver.com/nabilera1/100020953719</a><br>
+    <a href="https://github.com/nabilera1/python_textbook_1" style="color:var(--accent)">GitHub</a>
+  </footer>
+</main>
+</div>
+
+<script>
+/* ---------- 간단한 파이썬 하이라이터 ---------- */
+(function(){
+  const KW = /^(def|return|if|elif|else|for|while|in|not|and|or|import|from|as|True|False|None|break|continue|pass|class|try|except|lambda)$/;
+  const BI = /^(print|input|len|range|list|set|dict|tuple|sorted|min|max|str|int|type|random)$/;
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const re = /("""[\s\S]*?"""|'''[\s\S]*?'''|[fF]?"(?:\\.|[^"\\\n])*"|[fF]?'(?:\\.|[^'\\\n])*'|#[^\n]*|\b\d+\b|[A-Za-z_]\w*|[\s\S])/g;
+  document.querySelectorAll("pre.py").forEach(pre => {
+    const src = pre.textContent; let out = "", prev = "", m;
+    re.lastIndex = 0;
+    while ((m = re.exec(src)) !== null) {
+      const t = m[0];
+      if (/^("""|'''|[fF]?["'])/.test(t) && t.length > 1) out += `<span class="s">${esc(t)}</span>`;
+      else if (t[0] === "#") out += `<span class="c">${esc(t)}</span>`;
+      else if (/^\d+$/.test(t)) out += `<span class="n">${t}</span>`;
+      else if (/^[A-Za-z_]/.test(t)) {
+        if (prev === "def") out += `<span class="f">${t}</span>`;
+        else if (KW.test(t)) out += `<span class="k">${t}</span>`;
+        else if (BI.test(t)) out += `<span class="b">${t}</span>`;
+        else out += t;
+      } else out += esc(t);
+      if (/\S/.test(t)) prev = t;
+    }
+    pre.innerHTML = out;
+  });
+  document.querySelectorAll("button[data-copy]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const txt = document.getElementById(btn.dataset.copy).textContent;
+      const done = () => { btn.textContent = "복사됨 ✓"; setTimeout(()=>btn.textContent="복사", 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());
+      else fallback();
+      function fallback(){ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");done();}catch(e){} ta.remove(); }
+    });
+  });
+})();
+
+/* ---------- 웹 데모 (hangman.py와 같은 로직) ---------- */
+(function(){
+  const WORD_BANK = {
+    "동물": ["tiger","rabbit","penguin","giraffe","elephant"],
+    "과일": ["apple","banana","orange","grape","watermelon"],
+    "컴퓨터": ["python","variable","function","computer","algorithm"]
+  };
+  const P = [
+"  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n========="];
+  const MAX = P.length - 1;
+  const record = {"승":0, "패":0};
+  let cat, word, correct, wrong, over, lastGuess;
+  const $ = id => document.getElementById(id);
+  const pick = a => a[Math.floor(Math.random()*a.length)];
+  const pySet = s => s.size ? "{" + [...s].sort().map(c=>`'${c}'`).join(", ") + "}" : "set()";
+
+  function display(){ return [...word].map(ch => correct.has(ch) ? ch : "_").join(" "); }
+  function isWin(){ return [...new Set(word)].every(ch => correct.has(ch)); }
+
+  function render(){
+    $("hint").textContent = `힌트 : [${cat}] ${word.length}글자 단어`;
+    $("pic").textContent = P[wrong.size];
+    $("word").textContent = over ? [...word].join(" ") : display();
+    const uniq = new Set(word);
+    $("state").innerHTML =
+`<span class="lbl"># 튜플 언패킹</span>
+category, word = <span class="s">'${cat}'</span>, <span class="s">'${word}'</span>
+<span class="lbl"># 집합</span>
+set(word)       = ${pySet(uniq)}
+correct_letters = ${pySet(correct)}
+wrong_letters   = ${pySet(wrong)}
+<span class="lbl"># 판정</span>
+guess           = ${lastGuess ? `'${lastGuess}'` : "None"}
+guess in word   = ${lastGuess ? (word.includes(lastGuess) ? "True" : "False") : "-"}
+set(word).issubset(correct_letters) = ${isWin() ? "True" : "False"}
+len(wrong_letters) = ${wrong.size}  <span class="lbl"># → HANGMAN_PICS[${wrong.size}]</span>
+<span class="lbl"># 문자열</span>
+make_display(...) = <span class="s">'${display()}'</span>
+<span class="lbl"># 딕셔너리</span>
+record = {'승': ${record["승"]}, '패': ${record["패"]}}`;
+  }
+
+  function guess(ch, btn){
+    if (over) return;
+    lastGuess = ch;
+    if (word.includes(ch)) {
+      correct.add(ch); btn.classList.add("hit");
+      const n = [...word].filter(c=>c===ch).length;
+      $("msg").textContent = `⭕ 정답! '${ch}'가 ${n}개 있어요.`; $("msg").style.color = "var(--accent)";
+    } else {
+      wrong.add(ch); btn.classList.add("miss");
+      $("msg").textContent = `❌ '${ch}'는 없어요.`; $("msg").style.color = "var(--warn)";
+    }
+    btn.disabled = true;
+    if (isWin()) { over = true; record["승"]++; $("msg").textContent = `🎉 승리! 정답은 '${word.toUpperCase()}'`; }
+    else if (wrong.size === MAX) { over = true; record["패"]++; $("msg").textContent = `💀 패배... 정답은 '${word.toUpperCase()}'`; $("msg").style.color = "var(--warn)"; }
+    if (over) document.querySelectorAll("#keys button").forEach(b => b.disabled = true);
+    render();
+  }
+
+  function newGame(){
+    cat = pick(Object.keys(WORD_BANK)); word = pick(WORD_BANK[cat]);
+    correct = new Set(); wrong = new Set(); over = false; lastGuess = null;
+    $("msg").textContent = "";
+    const k = $("keys"); k.innerHTML = "";
+    "abcdefghijklmnopqrstuvwxyz".split("").forEach(ch => {
+      const b = document.createElement("button"); b.textContent = ch;
+      b.onclick = () => guess(ch, b); k.appendChild(b);
+    });
+    render();
+  }
+  document.addEventListener("keydown", e => {
+    if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey) {
+      const b = [...document.querySelectorAll("#keys button")].find(x => x.textContent === e.key.toLowerCase());
+      if (b && !b.disabled) guess(b.textContent, b);
+    }
+  });
+  $("newGame").onclick = newGame;
+  newGame();
+})();
+
+/* ---------- 목차 하이라이트 ---------- */
+(function(){
+  const links = [...document.querySelectorAll("#toc a")];
+  const secs = [...document.querySelectorAll("main section")];
+  function upd(){ let cur = secs[0].id;
+    secs.forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur)); }
+  window.addEventListener("scroll", upd, {passive:true}); upd();
+})();
+</script>
+</body>
+</html>
