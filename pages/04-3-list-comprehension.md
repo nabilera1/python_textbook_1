@@ -42,7 +42,7 @@ print(HANGMAN_PICS[len(wrong_letters)])   # 2번 틀렸으면 [2]번 그림
 
 그림을 하나 더 넣으면 `MAX_WRONG`도 **자동으로 7**이 됩니다. 값을 직접 쓰지 않고 `len()`으로 계산해 두면 고칠 곳이 한 곳으로 줄어듭니다.
 
-> 💡 그림 속 `\`는 파이썬에서 특별한 뜻(이스케이프)이 있어서 `\\`로 두 번 써야 화면에 하나가 나옵니다. 문자열 앞에 `r`을 붙인 `r"""..."""`(raw 문자열)을 쓰면 한 번만 써도 됩니다.
+> **참고** 그림 속 `\`는 파이썬에서 특별한 뜻(이스케이프)이 있어서 `\\`로 두 번 써야 화면에 하나가 나옵니다. 문자열 앞에 `r`을 붙인 `r"""..."""`(raw 문자열)을 쓰면 한 번만 써도 됩니다.
 
 ## ② 가린 단어 만들기 – for 문 vs 리스트 컴프리헨션
 
@@ -97,7 +97,7 @@ print(nums)
 [9, 5, 2, 1]
 ```
 
-> ⚠️ `nums = nums.sort()`라고 쓰면 `nums`가 `None`이 됩니다. `sort()`는 원본을 바꾸고 아무것도 돌려주지 않기 때문입니다.
+> **주의** `nums = nums.sort()`라고 쓰면 `nums`가 `None`이 됩니다. `sort()`는 원본을 바꾸고 아무것도 돌려주지 않기 때문입니다.
 
 ## ④ random과 리스트
 
@@ -161,4 +161,4 @@ print(random.sample(words, 2))  # 겹치지 않게 2개 고르기
 | 자료 | 링크 |
 | --- | --- |
 | 응용 예제 `hangman_concepts.py` (STEP 2) | [보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/hangman/hangman_concepts.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/hangman/hangman_concepts.py) |
-| 학생 실습 노트북 (P4-2) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/part4_hangman.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/part4_hangman.ipynb) |
+| 학생 실습 노트북 (P4-2) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/part4_hangman.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/part4_hangman.ipynb) |

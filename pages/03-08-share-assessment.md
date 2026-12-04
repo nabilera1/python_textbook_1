@@ -266,9 +266,9 @@ r e s c u
 
 | 자료 | 링크 |
 | --- | --- |
-| 📓 실습 노트북 (학습용) | [lesson08_share_assessment.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson08_share_assessment.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson08_share_assessment.ipynb) |
-| 🤖 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson08_share_assessment.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson08_share_assessment.ipynb) |
-| 🔑 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson08_share_assessment.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson08_share_assessment.ipynb) |
+| 실습 노트북 (학습용) | [lesson08_share_assessment.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson08_share_assessment.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson08_share_assessment.ipynb) |
+| 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson08_share_assessment.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson08_share_assessment.ipynb) |
+| 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson08_share_assessment.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson08_share_assessment.ipynb) |
 | 소스코드 `lesson08_project.py` | [lesson08_project.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/lesson08_project.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/lesson08_project.py) |
 | 소스코드 `lesson08_letter_freq.py` | [lesson08_letter_freq.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/lesson08_letter_freq.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/lesson08_letter_freq.py) |
 | 소스코드 `word_rescue.py` | [word_rescue.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/word_rescue.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/word_rescue.py) |

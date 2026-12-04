@@ -286,9 +286,9 @@ z
 
 | 자료 | 링크 |
 | --- | --- |
-| 📓 실습 노트북 (학습용) | [lesson01_play_rules.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson01_play_rules.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson01_play_rules.ipynb) |
-| 🤖 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson01_play_rules.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson01_play_rules.ipynb) |
-| 🔑 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson01_play_rules.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson01_play_rules.ipynb) |
+| 실습 노트북 (학습용) | [lesson01_play_rules.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson01_play_rules.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson01_play_rules.ipynb) |
+| 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson01_play_rules.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson01_play_rules.ipynb) |
+| 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson01_play_rules.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson01_play_rules.ipynb) |
 | 소스코드 `word_rescue.py` | [word_rescue.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/word_rescue.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/word_rescue.py) |
 | 학습용 PPT | [lesson01_play_rules.pptx 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/slides/lesson01_play_rules.pptx) |
 | 학생 활동지 | [lesson01_play_rules.md](https://github.com/nabilera1/python_textbook_1/blob/main/worksheets/lesson01_play_rules.md) |

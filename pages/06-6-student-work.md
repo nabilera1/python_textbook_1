@@ -3,7 +3,7 @@
 ## 읽기 전에
 
 - 아래 예시는 **실제 학생 산출물이 아니라**, 교사가 수업 전에 기대 수준을 공유하기 위해 만든 예시입니다.
-- 코드에서 `# ★` 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다. 전체 파일은 [source/examples](https://github.com/nabilera1/python_textbook_1/tree/main/source/examples) 폴더에 있고 바로 실행됩니다.
+- 코드에서 `# [변경]` 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다. 전체 파일은 [source/examples](https://github.com/nabilera1/python_textbook_1/tree/main/source/examples) 폴더에 있고 바로 실행됩니다.
 - 실행 결과는 예시 코드를 실제로 실행한 화면입니다. 암호는 무작위로 뽑히므로 실행할 때마다 달라집니다. 긴 화면은 (…)로 줄였습니다.
 
 ## 1. 산출물 과제와 수준별 기대 모습
@@ -26,11 +26,11 @@
 **수정 코드** ([taskA_high.py](https://github.com/nabilera1/python_textbook_1/blob/main/source/examples/taskA_high.py))
 
 ```python
-WORDS["thanks"] = "고마움"         # ★ 서로 돕는 말 3개 추가
-WORDS["care"] = "돌봄"             # ★
-WORDS["brave"] = "용감한"          # ★
+WORDS["thanks"] = "고마움"         # [변경] 서로 돕는 말 3개 추가
+WORDS["care"] = "돌봄"             # [변경]
+WORDS["brave"] = "용감한"          # [변경]
 
-def print_report(word, guessed, battery):          # ★ 새로 만든 함수
+def print_report(word, guessed, battery):          # [변경] 새로 만든 함수
     """출동이 끝난 뒤 틀린 글자 기록과 남은 배터리를 출력한다"""
     wrong = []
     for g in guessed:                # 말한 글자를 하나씩
@@ -42,11 +42,11 @@ def print_report(word, guessed, battery):          # ★ 새로 만든 함수
 # play() 안 – 성공과 실패 두 곳에서 부름
         if "_" not in board:
             print(f"구조 성공! 암호 {word} = {WORDS[word]}")
-            print_report(word, guessed, battery)     # ★ 성공할 때
+            print_report(word, guessed, battery)     # [변경] 성공할 때
             return True, MAX_BATTERY - battery
     ...
     print(f"신호가 끊겼어요. 암호는 {word}({WORDS[word]})였어요.")
-    print_report(word, guessed, battery)             # ★ 실패할 때
+    print_report(word, guessed, battery)             # [변경] 실패할 때
 ```
 
 **실행 결과** (암호 thanks가 뽑힌 경우)
@@ -83,13 +83,13 @@ def print_report(word, guessed, battery):          # ★ 새로 만든 함수
 **수정 코드** ([taskA_mid.py](https://github.com/nabilera1/python_textbook_1/blob/main/source/examples/taskA_mid.py))
 
 ```python
-WORDS["thanks"] = "고마움"         # ★ 단어 2개 추가
-WORDS["care"] = "돌봄"             # ★
+WORDS["thanks"] = "고마움"         # [변경] 단어 2개 추가
+WORDS["care"] = "돌봄"             # [변경]
 
 # play() 안 – 구조 성공 부분
         if "_" not in board:
             print(f"구조 성공! 암호 {word} = {WORDS[word]}")
-            print(f"남은 배터리: {battery}칸")         # ★ 추가
+            print(f"남은 배터리: {battery}칸")         # [변경] 추가
             return True, MAX_BATTERY - battery
 ```
 
@@ -124,12 +124,12 @@ WORDS["care"] = "돌봄"             # ★
 **수정 코드** ([taskA_low.py](https://github.com/nabilera1/python_textbook_1/blob/main/source/examples/taskA_low.py))
 
 ```python
-WORDS["thanks"] = "고마움"                    # ★ 선생님과 함께 단어 1개 추가
+WORDS["thanks"] = "고마움"                    # [변경] 선생님과 함께 단어 1개 추가
 ...
 if __name__ == "__main__":
-    print(WORDS["help"])                      # ★ 단어장에서 뜻 꺼내 읽기
-    print(WORDS["thanks"])                    # ★ 스스로 추가
-    print(make_board("thanks", ["t", "s"]))   # ★ 암호판 읽기
+    print(WORDS["help"])                      # [변경] 단어장에서 뜻 꺼내 읽기
+    print(WORDS["thanks"])                    # [변경] 스스로 추가
+    print(make_board("thanks", ["t", "s"]))   # [변경] 암호판 읽기
 ```
 
 **실행 결과**
@@ -163,7 +163,7 @@ t _ _ _ _ s
 **수정 코드** ([taskB_high.py](https://github.com/nabilera1/python_textbook_1/blob/main/source/examples/taskB_high.py))
 
 ```python
-def print_success(records):                        # ★ 새로 만든 함수
+def print_success(records):                        # [변경] 새로 만든 함수
     """출동 기록표에서 성공한 출동만 골라 출력하고 성공률을 알려 준다"""
     count = 0
     for row in records:              # 행(출동)을 하나씩
@@ -173,15 +173,15 @@ def print_success(records):                        # ★ 새로 만든 함수
     print(f"→ 성공 {count}번 / 출동 {len(records)}번, 성공률 {count / len(records) * 100:.0f}%")
 
 def main():
-    print("=== 영단어 구조대 === 오늘은 3번 출동합니다!")      # ★
+    print("=== 영단어 구조대 === 오늘은 3번 출동합니다!")      # [변경]
     records = []
-    for i in range(3):                         # ★ while True → 3번 출동
+    for i in range(3):                         # [변경] while True → 3번 출동
         word = pick_word(WORDS)
         success, wrong = play(word)
         records.append([len(records) + 1, word, "성공" if success else "실패", wrong])
-    print_records(records)                     # ★ 3번이 끝난 뒤 한 번만 출력
-    print("[성공한 출동]")                     # ★
-    print_success(records)                     # ★
+    print_records(records)                     # [변경] 3번이 끝난 뒤 한 번만 출력
+    print("[성공한 출동]")                     # [변경]
+    print_success(records)                     # [변경]
 ```
 
 **실행 결과**
@@ -222,7 +222,7 @@ def main():
 def main():
     print("=== 영단어 구조대 === 암호를 완성해 친구를 구조하세요!")
     records = []
-    while len(records) < 3:                    # ★ 기록이 3개가 될 때까지 = 3번 출동
+    while len(records) < 3:                    # [변경] 기록이 3개가 될 때까지 = 3번 출동
         word = pick_word(WORDS)
         success, wrong = play(word)
         records.append([len(records) + 1, word, "성공" if success else "실패", wrong])
@@ -266,8 +266,8 @@ def main():
 ```python
 # main() 안, print_records(records) 아래에 두 줄 추가
         print_records(records)
-        print("1번 출동 결과:", records[0][2])      # ★ 선생님과 함께 추가
-        print("1번 출동 암호:", records[0][1])      # ★ 스스로 추가
+        print("1번 출동 결과:", records[0][2])      # [변경] 선생님과 함께 추가
+        print("1번 출동 암호:", records[0][1])      # [변경] 스스로 추가
 ```
 
 **실행 결과**

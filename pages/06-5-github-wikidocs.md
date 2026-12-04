@@ -38,6 +38,8 @@
 | 실습 노트북 | `notebooks/student`, `teacher`, `autograde/student`, `autograde/teacher` (1~8차시 + 4부, 각 9개), `notebooks/assessment` 평가용 2개. 예전 `hangman_practice*.ipynb`는 `part4_hangman.ipynb`로 바뀜 |
 | 연수 슬라이드 | `training/teacher_training_2h.pptx` (2시간 과정) 추가 |
 | 새 페이지 | `00-4-notebooks.md` 실습 노트북 사용법 |
+| 디자인 정리 | 이모지·장식 기호 제거, 수업 사진은 1장(소개 페이지·연수 PPT 표지)만 사용, 배지 이미지를 글자 링크로 변경 |
+| 학습 보강 | 실습 노트북에 단계 힌트(학습용)·해설(교사용)·오늘의 정리·스스로 점검 추가, 평가용 교사용에 문항별 해설 추가 |
 | 저장소 주소 | `nabilera1/highschool_unit3_programming` → **`nabilera1/python_textbook_1`** (모든 링크 변경) |
 
 위키독스에 예전 페이지(특히 `04. 부록` 아래 페이지)가 남아 있으면, push 후 위키독스 편집 화면에서 삭제하세요.
@@ -69,6 +71,6 @@ push하면 웹훅이 위키독스에 동기화합니다. 위키독스가 자동�
 
 - 소스코드·PPT·활동지 링크는 위키독스에서도 동작하도록 **깃허브 절대 주소**를 사용했습니다.
 - PPTX·ZIP은 `github.com/…/raw/main/…` 주소라서 **누르면 바로 내려받기**가 됩니다. `.ipynb`는 브라우저가 글자로 보여 줄 수 있어 **Colab에서 열기** 링크를 함께 두었습니다.
-- 사진과 배지(badge) 그림은 `raw.githubusercontent.com`·`img.shields.io` 주소를 씁니다. push 전에는 위키독스 미리보기에 사진이 보이지 않을 수 있습니다.
+- 소개 페이지의 사진은 `raw.githubusercontent.com` 주소를 씁니다. push 전에는 위키독스 미리보기에 사진이 보이지 않을 수 있습니다.
 - 기본 브랜치를 `main`으로 가정했습니다. 다른 이름이면 링크의 `/main/`을 바꿔야 합니다.
 - 저장소 주소: https://github.com/nabilera1/python_textbook_1

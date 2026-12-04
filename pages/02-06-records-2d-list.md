@@ -330,9 +330,9 @@ safe 실패 6
 
 | 자료 | 링크 |
 | --- | --- |
-| 📓 실습 노트북 (학습용) | [lesson06_records_2d_list.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson06_records_2d_list.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson06_records_2d_list.ipynb) |
-| 🤖 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson06_records_2d_list.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson06_records_2d_list.ipynb) |
-| 🔑 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson06_records_2d_list.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson06_records_2d_list.ipynb) |
+| 실습 노트북 (학습용) | [lesson06_records_2d_list.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson06_records_2d_list.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson06_records_2d_list.ipynb) |
+| 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson06_records_2d_list.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson06_records_2d_list.ipynb) |
+| 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson06_records_2d_list.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson06_records_2d_list.ipynb) |
 | 소스코드 `lesson06_records.py` | [lesson06_records.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/lesson06_records.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/lesson06_records.py) |
 | 소스코드 `word_rescue.py` | [word_rescue.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/word_rescue.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/word_rescue.py) |
 | 학습용 PPT | [lesson06_records_2d_list.pptx 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/slides/lesson06_records_2d_list.pptx) |

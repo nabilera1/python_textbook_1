@@ -17,9 +17,9 @@
 guess = input("알파벳 한 글자를 입력하세요: ").strip().lower()   # 공백 제거 → 소문자
 
 if len(guess) != 1:
-    print("⚠ 한 글자만 입력하세요.")
+    print("한 글자만 입력하세요.")
 elif not guess.isalpha():
-    print("⚠ 알파벳만 입력할 수 있어요.")
+    print("알파벳만 입력할 수 있어요.")
 ```
 
 `strip()`이 돌려준 새 문자열에 바로 `lower()`를 이어 붙였습니다. 이렇게 점(`.`)으로 메서드를 잇는 것을 **메서드 체이닝**이라고 합니다. 순서대로 `"  A "` → `"A"` → `"a"`가 됩니다.
@@ -75,12 +75,12 @@ b a n a n a
 
 | 입력 | `strip().lower()` 후 | `len == 1` | `isalpha()` | 결과 |
 | --- | --- | --- | --- | --- |
-| `"k"` | `'k'` | ✅ | ✅ | 통과 |
-| `"  K "` | `'k'` | ✅ | ✅ | 통과 |
-| `"ab"` | `'ab'` | ❌ | | "한 글자만" |
-| `"7"` | `'7'` | ✅ | ❌ | "알파벳만" |
-| `""` (엔터) | `''` | ❌ | | "한 글자만" |
-| `"가"` | `'가'` | ✅ | ✅ (!) | 통과 – 주의! |
+| `"k"` | `'k'` | O | O | 통과 |
+| `"  K "` | `'k'` | O | O | 통과 |
+| `"ab"` | `'ab'` | X | | "한 글자만" |
+| `"7"` | `'7'` | O | X | "알파벳만" |
+| `""` (엔터) | `''` | X | | "한 글자만" |
+| `"가"` | `'가'` | O | O (주의) | 통과 – 주의! |
 
 마지막 줄을 보세요. `"가".isalpha()`는 `True`입니다. `isalpha()`는 **한글도 문자로 인정**하기 때문입니다. 영어 알파벳만 받으려면 영단어 구조대처럼 `g not in "abcdefghijklmnopqrstuvwxyz"`로 검사하거나, `guess.isascii() and guess.isalpha()`를 함께 써야 합니다. 이것이 3부 7차시에서 배운 **테스트로 오류 찾기**의 좋은 예입니다.
 
@@ -137,4 +137,4 @@ print(word)                # Tiger
 | 자료 | 링크 |
 | --- | --- |
 | 응용 예제 `hangman_concepts.py` (STEP 1) | [보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/hangman/hangman_concepts.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/hangman/hangman_concepts.py) |
-| 학생 실습 노트북 (P4-1) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/part4_hangman.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/part4_hangman.ipynb) |
+| 학생 실습 노트북 (P4-1) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/part4_hangman.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/part4_hangman.ipynb) |

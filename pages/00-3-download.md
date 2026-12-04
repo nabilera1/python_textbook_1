@@ -46,7 +46,7 @@
 
 | 파일 | 내용 | 링크 |
 | --- | --- | --- |
-| `teacher_training.pptx` | 3시간 연수 슬라이드 (36장, 발표자 메모 포함) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training.pptx) |
+| `teacher_training.pptx` | 3시간 연수 슬라이드 (35장, 발표자 메모 포함) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training.pptx) |
 | `teacher_training_2h.pptx` | 2시간 연수 슬라이드 (29장, 발표자 메모 포함) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_2h.pptx) |
 | `teacher_training_lab.ipynb` | 연수 실습 노트북 (Part 0~4) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_lab.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/training/teacher_training_lab.ipynb) |
 | `teacher_training_pack.zip` | 연수 자료 한 번에 (슬라이드·노트북·코드·설명 페이지) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_pack.zip) |

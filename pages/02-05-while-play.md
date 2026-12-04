@@ -409,9 +409,9 @@ fr
 
 | 자료 | 링크 |
 | --- | --- |
-| 📓 실습 노트북 (학습용) | [lesson05_while_play.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson05_while_play.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson05_while_play.ipynb) |
-| 🤖 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson05_while_play.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson05_while_play.ipynb) |
-| 🔑 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson05_while_play.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson05_while_play.ipynb) |
+| 실습 노트북 (학습용) | [lesson05_while_play.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson05_while_play.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson05_while_play.ipynb) |
+| 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson05_while_play.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson05_while_play.ipynb) |
+| 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson05_while_play.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson05_while_play.ipynb) |
 | 소스코드 `lesson05_play_blank.py` | [lesson05_play_blank.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/lesson05_play_blank.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/lesson05_play_blank.py) |
 | 소스코드 `lesson05_play_answer.py` | [lesson05_play_answer.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/lesson05_play_answer.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/lesson05_play_answer.py) |
 | 소스코드 `word_rescue.py` | [word_rescue.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/word_rescue.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/word_rescue.py) |

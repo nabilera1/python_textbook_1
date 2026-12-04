@@ -27,7 +27,7 @@ word = random.choice(WORD_BANK[category])          # ② 그 키의 값(리스�
 ```
 
 ```text
-WORD_BANK ──"과일"──▶ ["apple", "banana", "orange", "grape", "watermelon"] ──[3]──▶ "grape"
+WORD_BANK ──"과일"──> ["apple", "banana", "orange", "grape", "watermelon"] ──[3]──> "grape"
    dict       키              값 = list                                    인덱스
 ```
 
@@ -91,7 +91,7 @@ category, word = choose_word()       # 언패킹: 두 변수에 나눠 담기
 
 | | 리스트 `[1, 2]` | 튜플 `(1, 2)` |
 | --- | --- | --- |
-| 수정 | ✅ `a[0] = 9` | ❌ `TypeError` |
+| 수정 | O `a[0] = 9` | X `TypeError` |
 | 쓰임 | 늘어나고 줄어드는 목록 | 바뀌면 안 되는 묶음, 함수의 여러 반환값 |
 
 ```python
@@ -150,4 +150,4 @@ print(a, b)          # 2 1
 | 자료 | 링크 |
 | --- | --- |
 | 응용 예제 `hangman_concepts.py` (STEP 4·5) | [보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/hangman/hangman_concepts.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/hangman/hangman_concepts.py) |
-| 학생 실습 노트북 (P4-5·P4-6) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/part4_hangman.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/part4_hangman.ipynb) |
+| 학생 실습 노트북 (P4-5·P4-6) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/part4_hangman.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/part4_hangman.ipynb) |

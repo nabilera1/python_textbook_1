@@ -1,12 +1,8 @@
 > 5부 · 정보교사 연수 · 3시간 실습 과정 (2시간 압축안 · 6시간 확장안 포함)
 
-![교사 연수 3시간 실습](https://img.shields.io/badge/%EA%B5%90%EC%82%AC%20%EC%97%B0%EC%88%98-3%EC%8B%9C%EA%B0%84%20%EC%8B%A4%EC%8A%B5-B7791F?style=for-the-badge) ![대상 중·고 정보교사](https://img.shields.io/badge/%EB%8C%80%EC%83%81-%EC%A4%91%C2%B7%EA%B3%A0%20%EC%A0%95%EB%B3%B4%EA%B5%90%EC%82%AC-2F6F4F?style=for-the-badge) ![준비물 노트북 PC 또는 Colab](https://img.shields.io/badge/%EC%A4%80%EB%B9%84%EB%AC%BC-%EB%85%B8%ED%8A%B8%EB%B6%81%20PC%20%EB%98%90%EB%8A%94%20Colab-3776AB?style=for-the-badge)
-
 ## 연수 소개
 
 **텍스트 게임 하나로 8차시 프로그래밍 수업을 설계하고, 평가하고, AI 시대에 맞게 확장하는 방법**을 직접 해 보며 익히는 연수입니다. 참여 교사는 학생 입장에서 게임을 만들어 보고, 교사 입장에서 발문·오개념·평가를 협의합니다.
-
-![대구과학고등학교 정보과학 수업에서 학생의 코드를 함께 살펴보는 모습](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/assets/photo-teacher-kim.jpg)
 
 ## 연수 목표
 
@@ -44,12 +40,11 @@
 
 ## 연수 자료 내려받기
 
-[![PPTX 3시간 과정 슬라이드](https://img.shields.io/badge/PPTX-3%EC%8B%9C%EA%B0%84%20%EA%B3%BC%EC%A0%95%20%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C-D24726?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training.pptx)
-[![PPTX 2시간 과정 슬라이드](https://img.shields.io/badge/PPTX-2%EC%8B%9C%EA%B0%84%20%EA%B3%BC%EC%A0%95%20%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C-D24726?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_2h.pptx)
-[![Jupyter 연수 실습 노트북 내려받기](https://img.shields.io/badge/Jupyter-%EC%97%B0%EC%88%98%20%EC%8B%A4%EC%8A%B5%20%EB%85%B8%ED%8A%B8%EB%B6%81%20%EB%82%B4%EB%A0%A4%EB%B0%9B%EA%B8%B0-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_lab.ipynb)
-[![ZIP 연수 자료 한 번에](https://img.shields.io/badge/ZIP-%EC%97%B0%EC%88%98%20%EC%9E%90%EB%A3%8C%20%ED%95%9C%20%EB%B2%88%EC%97%90-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_pack.zip)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/training/teacher_training_lab.ipynb) ← 설치 없이 브라우저에서 바로 실습
+- [3시간 과정 슬라이드 (PPTX)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training.pptx)
+- [2시간 과정 슬라이드 (PPTX)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_2h.pptx)
+- [연수 실습 노트북 내려받기 (ipynb)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_lab.ipynb)
+- [연수 자료 한 번에 (ZIP)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_pack.zip)
+[Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/training/teacher_training_lab.ipynb) ← 설치 없이 브라우저에서 바로 실습
 
 > 자세한 목록은 [05-6. 연수 자료 내려받기](https://github.com/nabilera1/python_textbook_1/blob/main/pages/05-6-downloads.md)에 있습니다.
 
@@ -57,9 +52,9 @@
 
 | 항목 | 확인 |
 | --- | --- |
-| 참여 교사 PC에 Python 3.10 이상 또는 Colab용 구글 계정 | ☐ |
-| 연수 노트북 첫 셀(Part 0)이 실행되는지 미리 확인 | ☐ |
-| 산출물 예시 6개 인쇄 (부록 06-6) – 모둠당 1세트 | ☐ |
-| 채점 기준표 인쇄 (부록 06-2) – 1인 1장 | ☐ |
-| 함수 비교 수업 활동지 인쇄 (4차시 활동지) | ☐ |
-| 프로젝터에 [행맨 설명 페이지](https://htmlpreview.github.io/?https://github.com/nabilera1/python_textbook_1/blob/main/web/hangman_guide.html) 띄워 두기 | ☐ |
+| 참여 교사 PC에 Python 3.10 이상 또는 Colab용 구글 계정 | [ ] |
+| 연수 노트북 첫 셀(Part 0)이 실행되는지 미리 확인 | [ ] |
+| 산출물 예시 6개 인쇄 (부록 06-6) – 모둠당 1세트 | [ ] |
+| 채점 기준표 인쇄 (부록 06-2) – 1인 1장 | [ ] |
+| 함수 비교 수업 활동지 인쇄 (4차시 활동지) | [ ] |
+| 프로젝터에 [행맨 설명 페이지](https://htmlpreview.github.io/?https://github.com/nabilera1/python_textbook_1/blob/main/web/hangman_guide.html) 띄워 두기 | [ ] |

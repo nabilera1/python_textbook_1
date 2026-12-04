@@ -546,9 +546,9 @@ help
 
 | 자료 | 링크 |
 | --- | --- |
-| 📓 실습 노트북 (학습용) | [lesson04_function_compare.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson04_function_compare.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson04_function_compare.ipynb) |
-| 🤖 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson04_function_compare.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson04_function_compare.ipynb) |
-| 🔑 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson04_function_compare.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson04_function_compare.ipynb) |
+| 실습 노트북 (학습용) | [lesson04_function_compare.ipynb 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/lesson04_function_compare.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/lesson04_function_compare.ipynb) |
+| 실습 노트북 (자동채점) | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/student/lesson04_function_compare.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/autograde/student/lesson04_function_compare.ipynb) |
+| 실습 노트북 (교사용 정답) | [정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/lesson04_function_compare.ipynb) · [자동채점 정답](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/autograde/teacher/lesson04_function_compare.ipynb) |
 | 소스코드 `word_rescue_nofunc.py` | [word_rescue_nofunc.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/word_rescue_nofunc.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/word_rescue_nofunc.py) |
 | 소스코드 `word_rescue.py` | [word_rescue.py 보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/word_rescue.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/word_rescue.py) |
 | 학습용 PPT | [lesson04_function_compare.pptx 내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/slides/lesson04_function_compare.pptx) |

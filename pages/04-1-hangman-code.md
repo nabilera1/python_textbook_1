@@ -38,19 +38,19 @@ main ── play_one_game ─┬─ choose_word      (카테고리, 단어) 튜�
         │ choose_word()       │  카테고리·단어 고르기
         └─────────┬──────────┘
                   ▼
-   ┌──────▶ show_status()          그림 + 가린 단어 + 틀린 글자
+   ┌──────> show_status()          그림 + 가린 단어 + 틀린 글자
    │              ▼
    │        get_guess()            알파벳 한 글자 입력 (검사 통과할 때까지)
    │              ▼
-   │        guess in word ?  ──예──▶ correct_letters.add(guess)
+   │        guess in word ?  ──예──> correct_letters.add(guess)
    │              │아니오
    │              ▼
    │        wrong_letters.add(guess)
    │              ▼
-   │        모두 맞혔나? ─────예────▶ 🎉 승리 (return True)
+   │        모두 맞혔나? ─────예────> 승리 (return True)
    │              │아니오
    │              ▼
-   │        6번 틀렸나? ──────예────▶ 💀 패배 (return False)
+   │        6번 틀렸나? ──────예────> 패배 (return False)
    │              │아니오
    └──────────────┘
 ```
@@ -74,19 +74,19 @@ def play_one_game():
 
         if guess in word:
             correct_letters.add(guess)
-            print(f"⭕ 정답! '{guess}'가 {word.count(guess)}개 있어요.")
+            print(f"정답! '{guess}'가 {word.count(guess)}개 있어요.")
         else:
             wrong_letters.add(guess)
-            print(f"❌ '{guess}'는 없어요.")
+            print(f"오답! '{guess}'는 없어요.")
 
         if set(word).issubset(correct_letters):      # 승리 조건
             show_status(word, correct_letters, wrong_letters)
-            print(f"\n🎉 승리! 정답은 '{word.upper()}' 입니다.")
+            print(f"\n승리! 정답은 '{word.upper()}' 입니다.")
             return True
 
         if len(wrong_letters) == MAX_WRONG:          # 패배 조건
             show_status(word, correct_letters, wrong_letters)
-            print(f"\n💀 패배... 정답은 '{word.upper()}' 였습니다.")
+            print(f"\n패배... 정답은 '{word.upper()}' 였습니다.")
             return False
 ```
 
@@ -103,7 +103,7 @@ def play_one_game():
 | `z` | False | `{'a'}` | `{'z'}` | `a _ _ _ _` | |
 | `p` | True | `{'a','p'}` | `{'z'}` | `a p p _ _` | |
 | `l` | True | `{'a','p','l'}` | `{'z'}` | `a p p l _` | |
-| `e` | True | `{'a','p','l','e'}` | `{'z'}` | `a p p l e` | ✅ |
+| `e` | True | `{'a','p','l','e'}` | `{'z'}` | `a p p l e` | O |
 
 `apple`은 다섯 글자지만 **네 번만 맞히면** 이깁니다. `p`가 두 번 나오기 때문입니다. 이 사실은 04-4 집합에서 다시 다룹니다.
 
@@ -155,4 +155,4 @@ def play_one_game():
 | --- | --- |
 | 완성 코드 `hangman.py` | [보기](https://github.com/nabilera1/python_textbook_1/blob/main/source/hangman/hangman.py) · [내려받기(Raw)](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/hangman/hangman.py) |
 | 설명 페이지 | [바로 보기](https://htmlpreview.github.io/?https://github.com/nabilera1/python_textbook_1/blob/main/web/hangman_guide.html) |
-| 학생 실습 노트북 | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/part4_hangman.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/part4_hangman.ipynb) |
+| 학생 실습 노트북 | [내려받기](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/student/part4_hangman.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nabilera1/python_textbook_1/blob/main/notebooks/student/part4_hangman.ipynb) |
