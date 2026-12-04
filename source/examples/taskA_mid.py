@@ -1,7 +1,7 @@
 """[산출물 예시] 과제 A · 중 – 단어 추가 + 남은 배터리 출력
 
 과제 A: 단어장에 서로 돕는 말을 추가하고, 출동이 끝나면 시도 기록(틀린 글자, 남은 배터리)을 출력하시오.
-'# ★' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
+'# [변경]' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
 ※ 실제 학생 산출물이 아니라, 교사 연수·수업 전 기대 수준 공유를 위해 만든 예시입니다.
 실행 방법: python taskA_mid.py
 """
@@ -11,8 +11,8 @@ import random
 WORDS = {"help": "도움", "safe": "안전한", "hope": "희망", "rescue": "구조하다",
          "friend": "친구", "share": "나누다", "smile": "미소", "together": "함께"}
 MAX_BATTERY = 6          # 구조 신호 배터리 칸 수 = 틀릴 수 있는 횟수
-WORDS["thanks"] = "고마움"         # ★ 단어 2개 추가
-WORDS["care"] = "돌봄"             # ★
+WORDS["thanks"] = "고마움"         # [변경] 단어 2개 추가
+WORDS["care"] = "돌봄"             # [변경]
 
 
 def pick_word(words):
@@ -57,7 +57,7 @@ def play(word):
         print(f"암호판: {board}   배터리: {make_battery(battery)}")
         if "_" not in board:                   # 가린 글자가 없으면 = 모두 맞힘
             print(f"구조 성공! 암호 {word} = {WORDS[word]}")
-            print(f"남은 배터리: {battery}칸")         # ★ 추가
+            print(f"남은 배터리: {battery}칸")         # [변경] 추가
             return True, MAX_BATTERY - battery
         g = ask_letter(guessed)
         guessed.append(g)

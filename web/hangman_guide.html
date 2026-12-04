@@ -45,7 +45,7 @@
   .code pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:Consolas,"D2Coding",monospace;font-size:14px;line-height:1.6}
   .out{background:#f3f7f4;border:1px dashed #a9c7b5;border-radius:8px;padding:10px 14px;margin:-4px 0 12px;
     font-family:Consolas,"D2Coding",monospace;font-size:13.5px;white-space:pre-wrap;color:#244a36}
-  .out::before{content:"▶ 실행 결과";display:block;font-family:inherit;font-weight:700;font-size:12px;color:var(--accent);margin-bottom:2px}
+  .out::before{content:"실행 결과";display:block;font-family:inherit;font-weight:700;font-size:12px;color:var(--accent);margin-bottom:2px}
   .k{color:#ff7b72}.s{color:#a5d6ff}.c{color:#8b949e;font-style:italic}.n{color:#79c0ff}.b{color:#d2a8ff}.f{color:#ffa657}
   /* misc */
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -139,7 +139,7 @@
     <div class="st loop">상태 출력<small>show_status()</small></div><span class="ar">→</span>
     <div class="st loop">글자 입력<small>get_guess()</small></div><span class="ar">→</span>
     <div class="st loop">맞음/틀림 판정<small>in / add()</small></div><span class="ar">→</span>
-    <div class="st loop">승패 검사<small>issubset / len</small></div><span class="ar">↺</span>
+    <div class="st loop">승패 검사<small>issubset / len</small></div><span class="ar">(반복)</span>
     <div class="st">전적·재시작<small>record dict</small></div>
   </div>
   <table>
@@ -162,9 +162,9 @@
   <div class="code"><div class="bar">hangman.py · get_guess()</div><pre class="py">guess = input("알파벳 한 글자를 입력하세요: ").strip().lower()
 
 if len(guess) != 1:
-    print("⚠ 한 글자만 입력하세요.")
+    print("한 글자만 입력하세요.")
 elif not guess.isalpha():
-    print("⚠ 알파벳만 입력할 수 있어요.")</pre></div>
+    print("알파벳만 입력할 수 있어요.")</pre></div>
   <p>사용자가 <code class="i">"  A "</code>처럼 공백과 대문자를 섞어 입력해도 <code class="i">strip()</code>으로 공백을 지우고 <code class="i">lower()</code>로 소문자로 바꾸면 <code class="i">"a"</code>가 됩니다. 메서드는 <b>점(.)으로 이어서</b>(메서드 체이닝) 쓸 수 있습니다.</p>
 
   <h3>자주 쓰는 문자열 메서드</h3>
@@ -362,8 +362,8 @@ print(low, high, a, b)</pre></div>
     <tr><th></th><th><span class="tag t-str">str</span></th><th><span class="tag t-list">list</span></th><th><span class="tag t-tuple">tuple</span></th><th><span class="tag t-set">set</span></th><th><span class="tag t-dict">dict</span></th></tr>
     <tr><td><b>모양</b></td><td><code>"abc"</code></td><td><code>[1, 2]</code></td><td><code>(1, 2)</code></td><td><code>{1, 2}</code></td><td><code>{"k": 1}</code></td></tr>
     <tr><td><b>순서</b></td><td>있음</td><td>있음</td><td>있음</td><td>없음</td><td>입력 순 유지</td></tr>
-    <tr><td><b>수정</b></td><td>✕</td><td>○</td><td>✕</td><td>○</td><td>○</td></tr>
-    <tr><td><b>중복</b></td><td>○</td><td>○</td><td>○</td><td>✕</td><td>키 ✕</td></tr>
+    <tr><td><b>수정</b></td><td>×</td><td>○</td><td>×</td><td>○</td><td>○</td></tr>
+    <tr><td><b>중복</b></td><td>○</td><td>○</td><td>○</td><td>×</td><td>키 ×</td></tr>
     <tr><td><b>꺼내기</b></td><td><code>s[0]</code></td><td><code>a[0]</code></td><td><code>t[0]</code></td><td>불가 (in 검사만)</td><td><code>d["k"]</code></td></tr>
     <tr><td><b>행맨 역할</b></td><td>단어, 입력, 출력</td><td>그림, 단어 목록</td><td>(카테고리, 단어)</td><td>맞힌/틀린 글자</td><td>단어장, 전적</td></tr>
   </table>
@@ -492,11 +492,11 @@ def get_guess(already_guessed):
         guess = input(&quot;알파벳 한 글자를 입력하세요: &quot;).strip().lower()  # 공백 제거 + 소문자
 
         if len(guess) != 1:
-            print(&quot;⚠ 한 글자만 입력하세요.&quot;)
+            print(&quot;한 글자만 입력하세요.&quot;)
         elif not guess.isalpha():              # 생각해 보기: &quot;가&quot;를 입력하면? (04-2 참고)
-            print(&quot;⚠ 알파벳만 입력할 수 있어요.&quot;)
+            print(&quot;알파벳만 입력할 수 있어요.&quot;)
         elif guess in already_guessed:              # 집합에서 in 검사 (빠름)
-            print(f&quot;⚠ &#x27;{guess}&#x27;는 이미 입력한 글자예요.&quot;)
+            print(f&quot;&#x27;{guess}&#x27;는 이미 입력한 글자예요.&quot;)
         else:
             return guess
 
@@ -525,21 +525,21 @@ def play_one_game():
 
         if guess in word:
             correct_letters.add(guess)
-            print(f&quot;⭕ 정답! &#x27;{guess}&#x27;가 {word.count(guess)}개 있어요.&quot;)
+            print(f&quot;정답! &#x27;{guess}&#x27;가 {word.count(guess)}개 있어요.&quot;)
         else:
             wrong_letters.add(guess)
-            print(f&quot;❌ &#x27;{guess}&#x27;는 없어요.&quot;)
+            print(f&quot;오답! &#x27;{guess}&#x27;는 없어요.&quot;)
 
         # 승리 조건: 단어의 모든 글자가 맞힌 글자 집합에 포함됨
         if set(word).issubset(correct_letters):
             show_status(word, correct_letters, wrong_letters)
-            print(f&quot;\n🎉 승리! 정답은 &#x27;{word.upper()}&#x27; 입니다.&quot;)
+            print(f&quot;\n승리! 정답은 &#x27;{word.upper()}&#x27; 입니다.&quot;)
             return True
 
         # 패배 조건: 오답 횟수가 최대에 도달
         if len(wrong_letters) == MAX_WRONG:
             show_status(word, correct_letters, wrong_letters)
-            print(f&quot;\n💀 패배... 정답은 &#x27;{word.upper()}&#x27; 였습니다.&quot;)
+            print(f&quot;\n패배... 정답은 &#x27;{word.upper()}&#x27; 였습니다.&quot;)
             return False
 
 
@@ -556,7 +556,7 @@ def main():
 
         again = input(&quot;다시 할까요? (y/n): &quot;).strip().lower()
         if not again.startswith(&quot;y&quot;):
-            print(&quot;게임을 종료합니다. 고마워요! 👋&quot;)
+            print(&quot;게임을 종료합니다. 고마워요!&quot;)
             break
 
 
@@ -615,7 +615,7 @@ if __name__ == &quot;__main__&quot;:
   document.querySelectorAll("button[data-copy]").forEach(btn => {
     btn.addEventListener("click", () => {
       const txt = document.getElementById(btn.dataset.copy).textContent;
-      const done = () => { btn.textContent = "복사됨 ✓"; setTimeout(()=>btn.textContent="복사", 1500); };
+      const done = () => { btn.textContent = "복사됨"; setTimeout(()=>btn.textContent="복사", 1500); };
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());
       else fallback();
       function fallback(){ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");done();}catch(e){} ta.remove(); }
@@ -677,14 +677,14 @@ record = {'승': ${record["승"]}, '패': ${record["패"]}}`;
     if (word.includes(ch)) {
       correct.add(ch); btn.classList.add("hit");
       const n = [...word].filter(c=>c===ch).length;
-      $("msg").textContent = `⭕ 정답! '${ch}'가 ${n}개 있어요.`; $("msg").style.color = "var(--accent)";
+      $("msg").textContent = `정답! '${ch}'가 ${n}개 있어요.`; $("msg").style.color = "var(--accent)";
     } else {
       wrong.add(ch); btn.classList.add("miss");
-      $("msg").textContent = `❌ '${ch}'는 없어요.`; $("msg").style.color = "var(--warn)";
+      $("msg").textContent = `오답! '${ch}'는 없어요.`; $("msg").style.color = "var(--warn)";
     }
     btn.disabled = true;
-    if (isWin()) { over = true; record["승"]++; $("msg").textContent = `🎉 승리! 정답은 '${word.toUpperCase()}'`; }
-    else if (wrong.size === MAX) { over = true; record["패"]++; $("msg").textContent = `💀 패배... 정답은 '${word.toUpperCase()}'`; $("msg").style.color = "var(--warn)"; }
+    if (isWin()) { over = true; record["승"]++; $("msg").textContent = `승리! 정답은 '${word.toUpperCase()}'`; }
+    else if (wrong.size === MAX) { over = true; record["패"]++; $("msg").textContent = `패배... 정답은 '${word.toUpperCase()}'`; $("msg").style.color = "var(--warn)"; }
     if (over) document.querySelectorAll("#keys button").forEach(b => b.disabled = true);
     render();
   }

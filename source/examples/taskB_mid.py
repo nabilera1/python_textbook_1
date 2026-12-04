@@ -1,7 +1,7 @@
 """[산출물 예시] 과제 B · 중 – 3번 출동 구현
 
 과제 B: 출동을 3번으로 정해 자동으로 끝나게 하고, 기록표 records 에서 성공한 출동만 골라 출력하시오.
-'# ★' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
+'# [변경]' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
 ※ 실제 학생 산출물이 아니라, 교사 연수·수업 전 기대 수준 공유를 위해 만든 예시입니다.
 실행 방법: python taskB_mid.py
 """
@@ -93,7 +93,7 @@ def print_records(records):
 def main():
     print("=== 영단어 구조대 === 암호를 완성해 친구를 구조하세요!")
     records = []                               # [[출동 번호, 암호, 결과, 틀린 횟수], ...]
-    while len(records) < 3:                    # ★ 기록이 3개가 될 때까지 = 3번 출동
+    while len(records) < 3:                    # [변경] 기록이 3개가 될 때까지 = 3번 출동
         word = pick_word(WORDS)
         success, wrong = play(word)
         records.append([len(records) + 1, word, "성공" if success else "실패", wrong])

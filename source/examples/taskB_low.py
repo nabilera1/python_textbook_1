@@ -1,7 +1,7 @@
 """[산출물 예시] 과제 B · 하 – 교사의 도움을 받아 기록표에서 출동 결과 읽기
 
 과제 B: 출동을 3번으로 정해 자동으로 끝나게 하고, 기록표 records 에서 성공한 출동만 골라 출력하시오.
-'# ★' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
+'# [변경]' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
 ※ 실제 학생 산출물이 아니라, 교사 연수·수업 전 기대 수준 공유를 위해 만든 예시입니다.
 실행 방법: python taskB_low.py
 """
@@ -98,8 +98,8 @@ def main():
         success, wrong = play(word)
         records.append([len(records) + 1, word, "성공" if success else "실패", wrong])
         print_records(records)
-        print("1번 출동 결과:", records[0][2])      # ★ 선생님과 함께 추가
-        print("1번 출동 암호:", records[0][1])      # ★ 스스로 추가
+        print("1번 출동 결과:", records[0][2])      # [변경] 선생님과 함께 추가
+        print("1번 출동 암호:", records[0][1])      # [변경] 스스로 추가
         if input("다시 출동할까요? (y/n) > ").strip().lower() != "y":
             break
     print("오늘도 수고했어요, 구조대원님!")

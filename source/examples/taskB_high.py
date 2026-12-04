@@ -1,7 +1,7 @@
 """[산출물 예시] 과제 B · 상 – 3번 출동 + 성공 기록 출력 (함수)
 
 과제 B: 출동을 3번으로 정해 자동으로 끝나게 하고, 기록표 records 에서 성공한 출동만 골라 출력하시오.
-'# ★' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
+'# [변경]' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
 ※ 실제 학생 산출물이 아니라, 교사 연수·수업 전 기대 수준 공유를 위해 만든 예시입니다.
 실행 방법: python taskB_high.py
 """
@@ -90,7 +90,7 @@ def print_records(records):
         print(" | ".join(cells).rstrip())
 
 
-def print_success(records):                        # ★ 새로 만든 함수
+def print_success(records):                        # [변경] 새로 만든 함수
     """출동 기록표에서 성공한 출동만 골라 출력하고 성공률을 알려 준다"""
     count = 0
     for row in records:              # 행(출동)을 하나씩
@@ -101,15 +101,15 @@ def print_success(records):                        # ★ 새로 만든 함수
 
 
 def main():
-    print("=== 영단어 구조대 === 오늘은 3번 출동합니다!")      # ★
+    print("=== 영단어 구조대 === 오늘은 3번 출동합니다!")      # [변경]
     records = []                               # [[출동 번호, 암호, 결과, 틀린 횟수], ...]
-    for i in range(3):                         # ★ while True → 3번 출동
+    for i in range(3):                         # [변경] while True → 3번 출동
         word = pick_word(WORDS)
         success, wrong = play(word)
         records.append([len(records) + 1, word, "성공" if success else "실패", wrong])
-    print_records(records)                     # ★ 3번이 끝난 뒤 한 번만 출력
-    print("[성공한 출동]")                     # ★
-    print_success(records)                     # ★
+    print_records(records)                     # [변경] 3번이 끝난 뒤 한 번만 출력
+    print("[성공한 출동]")                     # [변경]
+    print_success(records)                     # [변경]
     print("오늘도 수고했어요, 구조대원님!")
 
 

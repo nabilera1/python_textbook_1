@@ -116,11 +116,11 @@ def get_guess(already_guessed):
         guess = input("알파벳 한 글자를 입력하세요: ").strip().lower()  # 공백 제거 + 소문자
 
         if len(guess) != 1:
-            print("⚠ 한 글자만 입력하세요.")
+            print("한 글자만 입력하세요.")
         elif not guess.isalpha():              # 생각해 보기: "가"를 입력하면? (04-2 참고)
-            print("⚠ 알파벳만 입력할 수 있어요.")
+            print("알파벳만 입력할 수 있어요.")
         elif guess in already_guessed:              # 집합에서 in 검사 (빠름)
-            print(f"⚠ '{guess}'는 이미 입력한 글자예요.")
+            print(f"'{guess}'는 이미 입력한 글자예요.")
         else:
             return guess
 
@@ -149,21 +149,21 @@ def play_one_game():
 
         if guess in word:
             correct_letters.add(guess)
-            print(f"⭕ 정답! '{guess}'가 {word.count(guess)}개 있어요.")
+            print(f"정답! '{guess}'가 {word.count(guess)}개 있어요.")
         else:
             wrong_letters.add(guess)
-            print(f"❌ '{guess}'는 없어요.")
+            print(f"오답! '{guess}'는 없어요.")
 
         # 승리 조건: 단어의 모든 글자가 맞힌 글자 집합에 포함됨
         if set(word).issubset(correct_letters):
             show_status(word, correct_letters, wrong_letters)
-            print(f"\n🎉 승리! 정답은 '{word.upper()}' 입니다.")
+            print(f"\n승리! 정답은 '{word.upper()}' 입니다.")
             return True
 
         # 패배 조건: 오답 횟수가 최대에 도달
         if len(wrong_letters) == MAX_WRONG:
             show_status(word, correct_letters, wrong_letters)
-            print(f"\n💀 패배... 정답은 '{word.upper()}' 였습니다.")
+            print(f"\n패배... 정답은 '{word.upper()}' 였습니다.")
             return False
 
 
@@ -180,7 +180,7 @@ def main():
 
         again = input("다시 할까요? (y/n): ").strip().lower()
         if not again.startswith("y"):
-            print("게임을 종료합니다. 고마워요! 👋")
+            print("게임을 종료합니다. 고마워요!")
             break
 
 

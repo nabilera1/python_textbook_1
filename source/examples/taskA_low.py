@@ -2,7 +2,7 @@
 
 과제 A: 단어장에 서로 돕는 말을 추가하고, 출동이 끝나면 시도 기록(틀린 글자, 남은 배터리)을 출력하시오.
 하 수준 예시는 게임 대신 파일 맨 아래에서 단어장과 암호판을 읽는 코드를 실행합니다.
-'# ★' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
+'# [변경]' 주석이 달린 줄이 학생이 바꾸거나 추가한 줄입니다.
 ※ 실제 학생 산출물이 아니라, 교사 연수·수업 전 기대 수준 공유를 위해 만든 예시입니다.
 실행 방법: python taskA_low.py
 """
@@ -12,7 +12,7 @@ import random
 WORDS = {"help": "도움", "safe": "안전한", "hope": "희망", "rescue": "구조하다",
          "friend": "친구", "share": "나누다", "smile": "미소", "together": "함께"}
 MAX_BATTERY = 6          # 구조 신호 배터리 칸 수 = 틀릴 수 있는 횟수
-WORDS["thanks"] = "고마움"         # ★ 선생님과 함께 단어 1개 추가
+WORDS["thanks"] = "고마움"         # [변경] 선생님과 함께 단어 1개 추가
 
 
 def pick_word(words):
@@ -106,7 +106,7 @@ def main():
 
 
 if __name__ == "__main__":
-    print(WORDS["help"])                      # ★ 단어장에서 뜻 꺼내 읽기
-    print(WORDS["thanks"])                    # ★ 스스로 추가
-    print(make_board("thanks", ["t", "s"]))   # ★ 암호판 읽기
-    # main()                                  # ★ 게임은 잠시 꺼 둠
+    print(WORDS["help"])                      # [변경] 단어장에서 뜻 꺼내 읽기
+    print(WORDS["thanks"])                    # [변경] 스스로 추가
+    print(make_board("thanks", ["t", "s"]))   # [변경] 암호판 읽기
+    # main()                                  # [변경] 게임은 잠시 꺼 둠
