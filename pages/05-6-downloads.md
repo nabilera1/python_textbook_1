@@ -44,8 +44,7 @@ ZIP 안에는 연수 슬라이드(3시간·2시간), 연수 실습 노트북, �
 | Colab 버튼을 눌렀는데 저장이 안 됨 | Colab 메뉴 [파일] → [드라이브에 사본 저장] |
 | 학교망에서 GitHub가 막힘 | 연수 강사에게 ZIP 파일을 USB로 받기 |
 
-## 저작권 안내
+## 저자 연락처
 
-> **수업·연수 목적으로 자유롭게 사용하시면 됩니다.**  
 > 김동균(nabilera1@naver.com)  
-> 블로그 : https://blog.naver.com/nabilera1/100020953719
+> [teacher.wikidocs.net](https://teacher.wikidocs.net/)

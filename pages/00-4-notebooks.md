@@ -91,8 +91,7 @@
 | 실습실에서 Colab이 막힘 | 노트북 파일을 VS Code + Python 확장으로 열기 ([00-2. 개발 환경 준비하기](https://github.com/nabilera1/python_textbook_1/blob/main/pages/00-2-setup.md)) |
 | [모두 실행]이 중간에 멈춤 | 학습용 노트북은 빈칸 때문에 오류가 나는 것이 정상입니다. 칸을 하나씩 실행하도록 안내하세요 |
 
-## 저작권 안내
+## 저자 연락처
 
-> **수업·연수 목적으로 자유롭게 사용하시면 됩니다.**  
 > 김동균(nabilera1@naver.com)  
-> 블로그 : https://blog.naver.com/nabilera1/100020953719
+> [teacher.wikidocs.net](https://teacher.wikidocs.net/)

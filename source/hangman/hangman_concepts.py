@@ -4,9 +4,8 @@
   파이썬 텍스트 게임 코딩 실습 · 4부
   - 각 STEP은 hangman.py의 어느 부분에 쓰였는지 표시
   - 파일 전체를 실행하면 모든 예제 결과가 순서대로 출력됨
-  - 수업·연수 목적으로 자유롭게 사용하시면 됩니다.
-    김동균(nabilera1@naver.com)
-    블로그 : https://blog.naver.com/nabilera1/100020953719
+  - 김동균(nabilera1@naver.com)
+    teacher.wikidocs.net
 =====================================================
 """
 

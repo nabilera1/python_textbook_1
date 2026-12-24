@@ -13,6 +13,5 @@
 | 빈칸 채우기 정답 코드 (5차시) | [lesson05_play_answer.py](https://github.com/nabilera1/python_textbook_1/blob/main/source/lesson05_play_answer.py) ([Raw](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/source/lesson05_play_answer.py)) |
 | 4부 정답 노트북 (클래식 행맨) | [part4_hangman.ipynb (교사용)](https://github.com/nabilera1/python_textbook_1/raw/main/notebooks/teacher/part4_hangman.ipynb) |
 
-수업·연수 목적으로 자유롭게 사용하시면 됩니다.  
 김동균(nabilera1@naver.com)  
-블로그 : https://blog.naver.com/nabilera1/100020953719
+[teacher.wikidocs.net](https://teacher.wikidocs.net/)
