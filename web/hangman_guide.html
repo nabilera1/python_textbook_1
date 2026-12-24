@@ -6,19 +6,19 @@
 <title>행맨 게임으로 배우는 파이썬 자료구조</title>
 <style>
   :root{
-    --bg:#f6f4ef; --paper:#ffffff; --ink:#1f2328; --muted:#5e6670; --line:#e2ddd3;
-    --accent:#2f6f4f; --accent-soft:#e3efe8; --warn:#b4472b; --warn-soft:#f8e6e0;
+    --bg:#ffffff; --paper:#ffffff; --ink:#171b3d; --muted:#5d6488; --line:#d8dcec;
+    --accent:#3240b5; --accent-soft:#e4e7fb; --warn:#c73f0b; --warn-soft:#ffeadf;
     --str:#a0522d; --list:#2b6cb0; --set:#7b4fb3; --dict:#b7791f; --tuple:#2c7a7b;
-    --code-bg:#1e2228; --code-ink:#e6e6e6;
+    --code-bg:#171b38; --code-ink:#e6e6e6;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.7;font-size:16px}
   header{background:var(--ink);color:#fff;padding:44px 24px 36px}
   header .wrap{max-width:1180px;margin:0 auto}
-  header small{letter-spacing:.12em;color:#9fc5b0;font-weight:700}
+  header small{letter-spacing:.12em;color:#443c1e;font-weight:700}
   header h1{margin:6px 0 8px;font-size:clamp(26px,4vw,40px);line-height:1.25}
-  header p{margin:0;color:#c9ced4;max-width:760px}
+  header p{margin:0;color:#443c1e;max-width:760px}
   .layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:210px 1fr;gap:32px;padding:28px 24px 80px}
   nav{position:sticky;top:18px;align-self:start;font-size:14.5px}
   nav a{display:block;padding:7px 12px;border-left:3px solid transparent;color:var(--muted);text-decoration:none}
@@ -30,26 +30,26 @@
   h2 .num{display:inline-block;min-width:34px;color:var(--accent)}
   h3{font-size:18px;margin:26px 0 8px}
   .lead{color:var(--muted);margin:0 0 18px}
-  code.i{font-family:Consolas,"D2Coding",monospace;background:#f0ede6;padding:1px 6px;border-radius:5px;font-size:.92em}
+  code.i{font-family:Consolas,"D2Coding",monospace;background:#e1e5f4;padding:1px 6px;border-radius:5px;font-size:.92em}
   table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
   th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
-  th{background:#faf8f3;font-weight:700}
+  th{background:#f0f2fa;font-weight:700}
   td code{font-family:Consolas,"D2Coding",monospace;font-size:.93em}
   .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff;margin-right:6px}
   .t-str{background:var(--str)} .t-list{background:var(--list)} .t-set{background:var(--set)} .t-dict{background:var(--dict)} .t-tuple{background:var(--tuple)}
   /* code */
   .code{position:relative;background:var(--code-bg);color:var(--code-ink);border-radius:10px;margin:12px 0;overflow:hidden}
-  .code .bar{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;background:#15181c;color:#8b949e;font-size:12.5px}
-  .code button{background:#2d333b;color:#cdd5df;border:0;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer}
-  .code button:hover{background:#3b434d}
+  .code .bar{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;background:#10132b;color:#8b949e;font-size:12.5px}
+  .code button{background:#262c5a;color:#cdd5df;border:0;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer}
+  .code button:hover{background:#363e78}
   .code pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:Consolas,"D2Coding",monospace;font-size:14px;line-height:1.6}
-  .out{background:#f3f7f4;border:1px dashed #a9c7b5;border-radius:8px;padding:10px 14px;margin:-4px 0 12px;
-    font-family:Consolas,"D2Coding",monospace;font-size:13.5px;white-space:pre-wrap;color:#244a36}
+  .out{background:#f0f2fa;border:1px dashed #b5bde6;border-radius:8px;padding:10px 14px;margin:-4px 0 12px;
+    font-family:Consolas,"D2Coding",monospace;font-size:13.5px;white-space:pre-wrap;color:#2b3266}
   .out::before{content:"실행 결과";display:block;font-family:inherit;font-weight:700;font-size:12px;color:var(--accent);margin-bottom:2px}
   .k{color:#ff7b72}.s{color:#a5d6ff}.c{color:#8b949e;font-style:italic}.n{color:#79c0ff}.b{color:#d2a8ff}.f{color:#ffa657}
   /* misc */
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fcfbf8}
+  .box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#f7f8fd}
   .box h4{margin:0 0 6px;font-size:15.5px}
   .tip{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:12px 0}
   .warn{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:12px 0}
@@ -65,28 +65,39 @@
   .gallows{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-family:Consolas,monospace;font-size:15px;line-height:1.25;white-space:pre;margin:0}
   .word{font-family:Consolas,monospace;font-size:28px;letter-spacing:.18em;margin:10px 0 4px;font-weight:700}
   .keys{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
-  .keys button{width:34px;height:36px;border-radius:7px;border:1px solid #c9c2b4;background:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:Consolas,monospace}
+  .keys button{width:34px;height:36px;border-radius:7px;border:1px solid #c5cbe6;background:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:Consolas,monospace}
   .keys button:hover:not(:disabled){background:var(--accent-soft)}
-  .keys button.hit{background:#cfe8d9;border-color:var(--accent);color:var(--accent)}
-  .keys button.miss{background:#f3d6cc;border-color:var(--warn);color:var(--warn)}
+  .keys button.hit{background:#d5efe0;border-color:#17794b;color:#17794b}
+  .keys button.miss{background:#ffd9c7;border-color:var(--warn);color:var(--warn)}
   .keys button:disabled{cursor:default}
   .state{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 16px;font-family:Consolas,monospace;font-size:13.5px;line-height:1.75;white-space:pre-wrap}
   .state .lbl{color:#8b949e}
   .msg{font-weight:700;min-height:1.6em}
   .btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:14.5px}
   /* quiz */
-  details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0;background:#fcfbf8}
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0;background:#f7f8fd}
   summary{cursor:pointer;font-weight:700}
   details[open] summary{margin-bottom:6px}
   .ans{color:var(--accent);font-weight:700}
   @media (max-width:900px){.layout{grid-template-columns:1fr}nav{display:none}.grid2,.demo{grid-template-columns:1fr}section{padding:22px 18px}}
   @media print{nav,header{display:none}.layout{display:block}section{break-inside:avoid}}
+  /* 사이트와 맞춘 머리글·본문 모양 */
+  header{background:#ffc93c;color:#171b3d;padding:40px 24px 44px}
+  header small{letter-spacing:0;color:#443c1e;font-size:15px}
+  header .home{display:inline-block;color:#171b3d;font-weight:700;margin-bottom:26px;text-underline-offset:.2em}
+  header h1{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.04em;line-height:1.2;font-weight:800;margin:8px 0 14px}
+  section{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:22px 0 46px}
+  h2{font-size:27px;letter-spacing:-.028em}
+  nav a{border-left:0;border-radius:7px}
+  nav a:hover{background:#f0f2fa}
+  .tip,.warn{border-left:0;border-radius:12px;padding:14px 18px}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
-  <small>파이썬 텍스트 게임 코딩 실습 · 4부</small>
+  <a class="home" href="https://nabilera1.github.io/python_textbook_1/">파이썬 텍스트 게임 코딩 실습 첫 화면</a><br>
+  <small>4부 클래식 행맨</small>
   <h1>행맨 게임으로 배우는<br>파이썬 자료구조</h1>
   <p>단어 맞히기 게임 하나에 문자열·리스트·집합·딕셔너리·튜플이 모두 들어 있습니다. 게임 코드의 각 줄이 어떤 자료구조를 왜 쓰는지 살펴보고, 같은 문법을 다른 상황에 응용해 봅니다.</p>
 </div></header>
@@ -388,9 +399,8 @@ print(low, high, a, b)</pre></div>
   ⑥ random 모듈, 함수, 반복문(while/for), 조건문
 -----------------------------------------------------
   실행 방법 : python hangman.py   (Python 3.8 이상, 표준 라이브러리만 사용)
-  수업·연수 목적으로 자유롭게 사용하시면 됩니다.
   김동균(nabilera1@naver.com)
-  블로그 : https://blog.naver.com/nabilera1/100020953719
+  teacher.wikidocs.net
 =====================================================
 &quot;&quot;&quot;
 
@@ -579,9 +589,8 @@ if __name__ == &quot;__main__&quot;:
 </section>
 
   <footer style="text-align:center;color:var(--muted);font-size:14px;padding:8px 0 0">
-    수업·연수 목적으로 자유롭게 사용하시면 됩니다.<br>
     김동균(nabilera1@naver.com)<br>
-    블로그 : <a href="https://blog.naver.com/nabilera1/100020953719" style="color:var(--accent)">https://blog.naver.com/nabilera1/100020953719</a><br>
+    <a href="https://teacher.wikidocs.net/" style="color:var(--accent)">teacher.wikidocs.net</a><br>
     <a href="https://github.com/nabilera1/python_textbook_1" style="color:var(--accent)">GitHub</a>
   </footer>
 </main>

@@ -85,11 +85,10 @@
 
 - **김동균** · 정보교사 (E-mail : nabilera1@naver.com)
 - 현 김해수남고등학교 정보교사, 전 대구과학고등학교, 대구SW마이스터고등학교 교사
-- 블로그 : https://blog.naver.com/nabilera1/100020953719
+- [teacher.wikidocs.net](https://teacher.wikidocs.net/)
 - 수업 자료 저장소: [https://github.com/nabilera1/python_textbook_1](https://github.com/nabilera1/python_textbook_1)
 
-## 저작권 안내
+## 저자 연락처
 
-> **수업·연수 목적으로 자유롭게 사용하시면 됩니다.**  
 > 김동균(nabilera1@naver.com)  
-> 블로그 : https://blog.naver.com/nabilera1/100020953719
+> [teacher.wikidocs.net](https://teacher.wikidocs.net/)

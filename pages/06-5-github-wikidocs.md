@@ -7,6 +7,8 @@
 | `README.md` | 책 요약 (첫 번째 `#` 제목을 제외한 내용이 책 소개로 사용됨) |
 | `TOC.md` | 목차. 2칸 들여쓰기 = 하위 페이지, 4칸 = 하위의 하위 |
 | `pages/` | 실제 페이지 md 파일 |
+| `index.html`, `site/` | 학습 사이트(https://nabilera1.github.io/python_textbook_1/). `pages/`의 원고와 `TOC.md`를 바로 읽으므로, 원고를 고쳐 올리면 사이트도 함께 바뀜 |
+| `.nojekyll`, `404.html` | 깃허브 페이지 설정 파일과 주소를 찾지 못했을 때의 안내. **지우지 않기** (`.nojekyll`이 없으면 교재 화면이 열리지 않음) |
 | `source/` | 게임 코드 (`word_rescue.py` 함수 버전, `word_rescue_nofunc.py` 함수 없는 버전, 차시별 단계 코드) |
 | `source/examples/` | 학생 산출물 예시 6개 (과제 A·B × 상·중·하) |
 | `source/solutions/` | 코딩 테스트 정답 코드 16개 |

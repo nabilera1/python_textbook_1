@@ -1,5 +1,9 @@
 # 파이썬 텍스트 게임 코딩 실습
 
+[![학습 사이트 첫 화면: 암호를 맞혀 친구를 구하는 영단어 구조대 게임](https://raw.githubusercontent.com/nabilera1/python_textbook_1/main/assets/site-preview.jpg)](https://nabilera1.github.io/python_textbook_1/)
+
+**[학습 사이트 열기](https://nabilera1.github.io/python_textbook_1/)** | [교재 읽기](https://nabilera1.github.io/python_textbook_1/site/book.html) | [교사 연수](https://nabilera1.github.io/python_textbook_1/site/book.html?p=pages/05-training.md) | [자료실](https://nabilera1.github.io/python_textbook_1/site/book.html?p=pages/00-3-download.md)
+
 > **글자만으로 만드는 게임, 그 안에 프로그래밍의 핵심이 모두 들어 있습니다.**
 > 고등학교 「정보」 '알고리즘과 프로그래밍' 단원(중학교 「정보」 프로그래밍 단원에도 활용 가능)을 위한 수업·연수 자료입니다.
 
@@ -30,6 +34,7 @@
 - [연수 슬라이드 2시간 (PPTX)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_2h.pptx)
 - [연수 실습 노트북 내려받기 (ipynb)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_lab.ipynb)
 - [연수 자료 한 번에 (ZIP)](https://github.com/nabilera1/python_textbook_1/raw/main/training/teacher_training_pack.zip)
+
 ## 실습 노트북
 
 모든 실습 코드는 주피터 노트북으로 제공합니다. 차시마다 **학습용 · 교사용 · 자동채점(학습용/교사용)** 4가지 버전이 있고, 단원 평가용 노트북(10문항 100점, 숨은 테스트, 제출물 일괄 채점)이 따로 있습니다. → [00-4. 실습 노트북 사용법](https://github.com/nabilera1/python_textbook_1/blob/main/pages/00-4-notebooks.md)
@@ -38,6 +43,7 @@
 
 | 폴더 | 내용 |
 | --- | --- |
+| `index.html`, `site/` | 학습 사이트 (첫 화면 게임, 교재 읽기 화면). `pages/`와 `TOC.md`를 그대로 읽어 보여 줍니다 |
 | `pages/` | 위키독스 페이지 (차시별 학습 자료, 4부 심화, 5부 연수, 부록) |
 | `source/` | 영단어 구조대 소스코드 (단계별, 주석 포함), `examples/` 학생 산출물 예시, `solutions/` 코딩 테스트 정답 |
 | `source/hangman/` | 클래식 행맨 완성 코드와 자료구조 응용 예제 |
@@ -52,8 +58,7 @@
 - 위키독스와 연동되는 깃허브 책입니다. 목차는 `TOC.md`에 있습니다.
 - 전체 자료 내려받기: [ZIP](https://github.com/nabilera1/python_textbook_1/archive/refs/heads/main.zip)
 
-## 저자와 저작권
+## 저자 연락처
 
-> **수업·연수 목적으로 자유롭게 사용하시면 됩니다.**  
 > 김동균(nabilera1@naver.com)  
-> 블로그 : https://blog.naver.com/nabilera1/100020953719
+> [teacher.wikidocs.net](https://teacher.wikidocs.net/)
